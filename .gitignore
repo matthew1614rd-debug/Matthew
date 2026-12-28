@@ -1,0 +1,11 @@
+node_modules
+models
+*.wav
+*.mp4
+*.jpg
+t.json
+amp.json
+l.txt
+__pycache__
+studio/episodes/*/world.js
+studio/episodes/*/index.html
