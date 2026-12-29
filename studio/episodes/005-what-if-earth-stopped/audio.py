@@ -74,4 +74,4 @@ wind(st(13)-.1,D-st(13)-.1,.05,300,900); thud(en(14)+.5); ding([60],.1,en(14)+.7
 
 v,_=sf.read('voice.wav'); v=resample_poly(v,147,80); V=np.zeros(n); V[:len(v)]=v[:n]
 env=np.convolve(np.abs(V)[::20],np.ones(400)/400,'same'); env=np.minimum(1,np.interp(np.arange(n),np.arange(len(env))*20,env)/.06)
-m=np.tanh(V*1.0+M*.42*(1-.4*env)+F*.72); m=m[:int(D*SR)]; m[-2000:]*=np.linspace(1,0,2000); sf.write('mix.wav',np.stack([m,m],1)/np.abs(m).max()*.95,SR)
+m=np.tanh(V*1.0+M*.42*(1-.4*env)+F*.72*(1-.55*env)); m=m[:int(D*SR)]; m[-2000:]*=np.linspace(1,0,2000); sf.write('mix.wav',np.stack([m,m],1)/np.abs(m).max()*.95,SR)
