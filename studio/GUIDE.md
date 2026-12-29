@@ -26,3 +26,8 @@ Blocky 3D comedy Shorts, 1080x1920, 30 fps, 30 to 50 seconds. Audience: 14 to 18
 6. `sheet` at 25 or more moments and look at them. Fix hidden or cut-off faces, blocked action, wrong tags, and captions over mouths. Repeat until clean.
 7. `film`, then check a few frames of final.mp4 and that it is under 60 seconds with sound.
 8. `bash studio/publish.sh` with a new file name, upload, then add the episode to episodes.json and push to main.
+
+## Ready episodes and upload limits
+- An entry with "status": "ready" is finished but not uploaded. Its video is at "file" (media branch). Upload it for its publish_at with its saved title, description and tags, then set video_id and remove "status". Run publish.sh only after every ready file is uploaded, because it replaces the media branch. To keep a file there, pass it to publish.sh again.
+- Windsor's free plan allows 1 YouTube upload a day (resets at midnight Pacific).
+- What works so far: "my mom got admin commands" reached 1.7K views, 60 likes and 12 subs in under 12 hours.
