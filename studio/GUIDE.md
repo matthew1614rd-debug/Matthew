@@ -2,7 +2,7 @@
 
 Blocky 3D comedy Shorts, 1080x1920, 30 fps, 30 to 50 seconds. Audience: 14 to 18 year olds.
 
-## Current format (from December 30, 2026): "What if"
+## Current format (from December 29, 2026): "What if"
 The owner asked to keep the narrator voice and change the videos to "What if something happened", for example "What if Earth stopped for 5 seconds?" Every new episode uses this format until they say otherwise.
 - First line is the question. Then walk through it in steps (seconds, days, years) with a counter on screen, one surprising true fact per step, and a visual joke on each.
 - Check the science with web search before writing, and only say what sources support. Use "could" where it depends.
