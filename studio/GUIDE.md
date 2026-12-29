@@ -2,6 +2,15 @@
 
 Blocky 3D comedy Shorts, 1080x1920, 30 fps, 30 to 50 seconds. Audience: 14 to 18 year olds.
 
+## Current format (from December 30, 2026): "What if"
+The owner asked to keep the narrator voice and change the videos to "What if something happened", for example "What if Earth stopped for 5 seconds?" Every new episode uses this format until they say otherwise.
+- First line is the question. Then walk through it in steps (seconds, days, years) with a counter on screen, one surprising true fact per step, and a visual joke on each.
+- Check the science with web search before writing, and only say what sources support. Use "could" where it depends.
+- Keep it funny, not gory: people get launched or frozen like cartoons, nobody is hurt on screen.
+- End on a deadpan line from someone who missed the point (the penguin: "Did something happen?", Dad: "Who touched the thermostat?!"). Vary who and how.
+- Same family, look, captions and sound. Episodes 005 and 006 are the models: space set, Earth, Sun and Moon with faces, flying people, streaks, cow, penguin.
+- The school and admin stories below are the old format; their pacing, look and safety rules still apply.
+
 ## Story rules
 - First line is the hook and says the whole premise in under 2 seconds: "My mom just got admin commands."
 - The premise is one absurd rule dropped into real teen life: school, parents, phones, siblings, games.
