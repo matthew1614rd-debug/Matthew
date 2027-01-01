@@ -30,8 +30,8 @@ function face2(e,bl=0){const k=e+bl;if(f2[k])return f2[k];const c=document.creat
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return f2[k]=new T.MeshStandardMaterial({map:t,transparent:true,roughness:.8,polygonOffset:true,polygonOffsetFactor:-2})}
 function dreads(h,b){h.add(box(1.34,.34,1.24,DR,0,1.08,-.02,.15));
  for(let i=0;i<20;i++){const a=-PI*.7+i*(PI*1.4/19),x=.7*sin(a),z=-.66*cos(a),Ld=.8+((i*37)%5)*.09+(abs(x)<.35?.22:0);const d=cyl(.09,.075,Ld,DR,x,1.05-Ld/2,z);d.rotation.set(-z*.4,0,x*.4);h.add(d);if(i%4==1){const bd=cyl(.11,.11,.09,'#f2b83a',0,0,0,{metalness:.5,roughness:.3});bd.position.set(x*1.08,1.05-Ld+.12,z*1.08);h.add(bd)}}
- for(let i=0;i<10;i++){const a=i*2.4,r=.18+.32*((i*53)%10)/10;const d=cyl(.09,.08,.55,DR,r*cos(a),1.3,r*sin(a)*.9);d.rotation.set(.9*sin(i*1.7),i,.9*cos(i*1.3));h.add(d)}
- for(const x of[-.36,.06,.42]){const d=cyl(.085,.075,.34,DR,x,1.02,.6);d.rotation.set(.35,0,-x*.5);h.add(d)}
+ const up=new T.Vector3(0,1,0);for(let i=0;i<12;i++){const a=i*PI/6+.2,th=1.05+.15*(i%3),dx=cos(a),dz=sin(a);if(dz>.55)continue;const d=cyl(.09,.08,.78,DR,dx*.38,1.24,dz*.36);d.quaternion.setFromUnitVectors(up,new T.Vector3(dx*sin(th),cos(th),dz*sin(th)).normalize());h.add(d)}
+ for(const x of[-.42,.44]){const d=cyl(.085,.075,.38,DR,x,1.0,.6);d.rotation.set(.3,0,x*.9);h.add(d)}
  b.add(box(1.12,.36,.5,'#6a3fc0',0,2.42,-.44,.14));for(const x of[-.2,.2])b.add(box(.06,.5,.04,'#ffffff',x,1.95,.4,.02))}
 const meOpt={skin:SKIN,top:'#7b4bd6',leg:'#2d3a5a',shoe:'#f2f2f2',hair:dreads};
 const me=person(meOpt);S.add(me);
@@ -74,7 +74,7 @@ const dashes=[],lamps=[];
  for(const x of[-.9,.9])g.add(box(1.4,.3,1.4,'#3a2f4e',x,1.05,.3,.12),box(1.4,1.9,.3,'#3a2f4e',x,2.0,1.1,.12));
  g.add(box(4.0,.3,1.3,'#3a2f4e',0,1.05,2.6,.12),box(4.0,2.1,.3,'#3a2f4e',0,2.1,3.3,.12));
  // rear-view mirror frame with a dark backing, the "reflection" sits between
- g.add(box(1.5,.1,.12,'#111018',0,4.66,-1.25,.03),box(1.5,.1,.12,'#111018',0,4.04,-1.25,.03),box(.1,.72,.12,'#111018',-.72,4.35,-1.25,.03),box(.1,.72,.12,'#111018',.72,4.35,-1.25,.03),box(1.4,.66,.05,'#3a2a5a',0,4.35,-1.75,0),box(.08,.3,.08,'#111018',0,4.55,-1.3,0));
+ g.add(box(1.5,.1,.12,'#111018',0,4.66,-1.25,.03),box(1.5,.1,.12,'#111018',0,4.04,-1.25,.03),box(.1,.72,.12,'#111018',-.72,4.35,-1.25,.03),box(.1,.72,.12,'#111018',.72,4.35,-1.25,.03),box(1.4,.66,.05,'#3a2a5a',0,4.35,-1.75,0),box(.08,.3,.08,'#111018',0,4.82,-1.3,0));
  g.add(frA,frB)}
 const blink=sph(.12,new T.MeshBasicMaterial({color:'#5dff7a'}),-.62,4.2,-1.2);ST.drive.add(blink);
 
@@ -82,9 +82,9 @@ const blink=sph(.12,new T.MeshBasicMaterial({color:'#5dff7a'}),-.62,4.2,-1.2);ST
 const FI=.8,FWN=4,FWP=44,fw=[];const fwM=['#ff5fa2','#5fe3ff','#ffd23f','#b57bff','#7dff8a'].map(c=>new T.MeshBasicMaterial({color:c,fog:false}));const pg=new T.SphereGeometry(.5,8,6);
 for(let s=0;s<FWN;s++){const a=[];for(let i=0;i<FWP;i++){const m=new T.Mesh(pg,fwM[0]);ST.drive.add(m);a.push(m)}fw.push(a)}
 const h1=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-function fireworks(t){fw.forEach(a=>a.forEach(m=>m.visible=false));const b0=Math.floor(t/FI);for(let b=b0-2;b<=b0;b++){if(b<0)continue;const age=t-b*FI;if(age>2.2)continue;const s=b%FWN,zn=b%2?1:-1;
- const cx=(h1(b)-.5)*100,cy=26+h1(b+7)*30,cz=zn*(95+h1(b+3)*40),Mt=fwM[Math.floor(h1(b+11)*5)],r=out(age/.7)*(11+h1(b+5)*8),fd=max(0,1-age/2.2);
- fw[s].forEach((m,i)=>{const th=i*2.399,ph=Math.acos(1-2*(i+.5)/FWP);m.material=Mt;m.visible=fd>.03;m.position.set(cx+r*sin(ph)*cos(th),cy+r*cos(ph)-4*age*age,cz+r*sin(ph)*sin(th));m.scale.setScalar(fd*(1+.3*sin(age*30+i)))})}}
+function fireworks(t,front=0,big=1){fw.forEach(a=>a.forEach(m=>m.visible=false));const b0=Math.floor(t/FI);for(let b=b0-2;b<=b0;b++){if(b<0)continue;const age=t-b*FI;if(age>2.2)continue;const s=b%FWN,zn=front?-1:b%2?1:-1;
+ const cx=(h1(b)-.5)*100,cy=26+h1(b+7)*30,cz=zn*(95+h1(b+3)*40),Mt=fwM[Math.floor(h1(b+11)*5)],r=out(age/.7)*(11+h1(b+5)*8)*big,fd=max(0,1-age/2.2);
+ fw[s].forEach((m,i)=>{const th=i*2.399,ph=Math.acos(1-2*(i+.5)/FWP);m.material=Mt;m.visible=fd>.03;m.position.set(cx+r*sin(ph)*cos(th),cy+r*cos(ph)-4*age*age,cz+r*sin(ph)*sin(th));m.scale.setScalar(fd*big*(1+.3*sin(age*30+i)))})}}
 
 // ---- world 2: the living room (what is really happening)
 {const g=set('home');const WL='#f4d9b0';g.add(box(14,.2,20,'#b07a48',0,-.1,-3,0),box(14,14,.3,WL,0,7,5.2,0),box(.3,14,20,'#eac79a',-6.5,7,-3,0),box(.3,14,20,'#eac79a',6.5,7,-3,0),box(14,.35,.12,'#ffffff',0,.18,5.0,0));
@@ -120,22 +120,22 @@ function drive(x,z,e,held,o={}){const st=o.steer??.14*sin(T0*1.2);seat(me,x,.1,z
 const at=(o,x,y,z,rx=0,ry=0,rz=0,s=1)=>{o.visible=true;o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.setScalar(s)};
 function scroll(t){const v=22;dashes.forEach((d,i)=>{d.position.z=-260+((i*9+t*v)%540)});lamps.forEach((l,i)=>{const k=Math.floor(i/2);l.position.set(l.s*7.6,0,-250+((k*36+t*v)%504))})}
 function friends(u,cheer){seat(frA,-.4,.1,2.6,PI,{la:cheer?-2.7+.3*sin(T0*9):-.3,ra:cheer?-2.8+.3*sin(T0*9+1):-.3,hz:.08*sin(T0*3)});seat(frB,1.3,.1,2.6,PI,{la:cheer?-2.8+.3*sin(T0*8+2):-.3,ra:cheer?-2.6+.3*sin(T0*8):-.3,hz:-.08*sin(T0*3)});
- frA.f.material=face(cheer&&talking(T0,2)?'yell':'happy',0);frB.f.material=face('happy',bl(2)?1:0)}
+ frA.f.material=face('happy',0);frB.f.material=face('happy',bl(2)?1:0)}
 // the car shot from the front, through the windshield
-function carFront(t,u,e,o={}){on('drive');scroll(t);fireworks(t);drive(-.9,.3,e,'wheel',o);friends(u,o.cheer);C(-.9+.15*sin(t*.5),3.55,-3.7+.35*u,-.7,3.15,.6,o.fov||36,.02*sin(t*.7))}
+function carFront(t,u,e,o={}){on('drive');scroll(t);fireworks(t);drive(-.9,.3,e,'wheel',o);friends(u,o.cheer);C(-.9+.15*sin(t*.5),3.7,-3.9+.35*u,-.75,3.3,.6,o.fov||38,.02*sin(t*.7))}
 
 const SH=[
 // 0: hook, the proud driver at night
 [0,(t,u)=>{carFront(t,u,'daze',{cheer:0})}],
 // 1: counting on you: face, then the hands on the wheel
-[s0(1)-.1,(t,u)=>{const d=e0(1)-s0(1);if(u<d*.5){carFront(t,u,'daze',{fov:26})}else{on('drive');scroll(t);fireworks(t);drive(-.9,.3,'daze','wheel',{steer:.06*sin(t*2)});friends(u,0);C(-.35,3.05,-2.3,-.9,2.25,-.7,30)}}],
+[s0(1)-.1,(t,u)=>{const d=e0(1)-s0(1);if(u<d*.5){carFront(t,u,'daze',{fov:26})}else{on('drive');scroll(t);fireworks(t);drive(-.9,.3,'daze','wheel',{steer:.06*sin(t*2)});friends(u,0);C(-.45,3.75,-1.35,-.9,2.25,-.6,34)}}],
 // 2: the friends in the back seat cheer
-[s0(2)-.1,(t,u)=>{on('drive');scroll(t);fireworks(t);drive(-.9,.3,'daze','wheel');friends(u,1);C(.3,3.9,-.2,.45,3.0,2.6,44)}],
+[s0(2)-.1,(t,u)=>{on('drive');scroll(t);fireworks(t);drive(-.9,.3,'daze','wheel');friends(u,1);C(.35,4.35,-.95,.45,3.15,2.6,50)}],
 // 3: his eyes in the rear-view mirror, blinker ticking
 [s0(3)-.1,(t,u)=>{on('drive');scroll(t);drive(-.9,.3,'daze','wheel');friends(u,0);const e=u<.6?'side2':u<1.2?'side':'daze';
- at(meHead,0,4.35-.76,-1.5,0,0,0,.3);meHead.head.rotation.set(0,0,.05*sin(t));meHead.f.material=face2(e,bl(2)?1:0);blink.visible=Math.floor(t*2.5)%2==0;C(0,4.38,-.15,0,4.35,-1.3,22)}],
+ at(meHead,0,3.61,-1.5,0,0,0,.24);meHead.head.rotation.set(0,0,.05*sin(t));meHead.f.material=face2(e,bl(2)?1:0);blink.visible=Math.floor(t*2.5)%2==0;C(0,4.36,.1,0,4.35,-1.3,32)}],
 // 4: fireworks over the city
-[s0(4)-.1,(t,u)=>{on('drive');scroll(t);fireworks(t+.3);drive(-.9,.3,'daze','wheel');friends(u,1);C(6.5-.6*u,5.2,12,-2,9+2*u,-40,46)}],
+[s0(4)-.1,(t,u)=>{on('drive');scroll(t);fireworks(t+.3,1,1.5);drive(-.9,.3,'daze','wheel');friends(u,1);C(4.6-.5*u,4.4,9.5,-1,9+2*u,-40,46)}],
 // 5: a voice from the sky
 [s0(5)-.1,(t,u)=>{on('drive');scroll(t);fireworks(t);drive(-.9,.3,'daze','wheel',{hx:-.35});friends(u,0);C(-2.5,2.4,-5,-.4,40,-120,48,.12*u)}],
 // 6: MOM (a flicker between the two worlds first)
@@ -144,9 +144,9 @@ const SH=[
 [s0(7)-.1,(t,u)=>{on('home');stand(mom,-3.2,4.5,PI-.25,{laz:.55,raz:.55});mom.f.material=face('angry',0);drive(0,1.5,'down','plate',{steer:0,hx:.25*ease(u/.6)});C(.25,3.5,-1.5,0,3.0,1.5,30)}],
 // 8: it's a paper plate / the living room / your friends are pillows
 [s0(8)-.1,(t,u)=>{on('home');const d=e0(8)-s0(8);stand(mom,-3.2,4.5,PI-.25,{laz:.55,raz:.55});mom.f.material=face('angry',bl()?1:0);
- if(u<d*.3){drive(0,1.5,'down','plate',{steer:0,hx:.25,lift:.25});C(.35,3.35,-.55,0,2.4,.5,30)}
+ if(u<d*.3){drive(0,1.5,'down','plate',{steer:0,hx:.25,lift:.25});C(.45,3.75,-1.35,0,2.45,.55,32)}
  else if(u<d*.66){drive(0,1.5,'daze','plate',{steer:.1*sin(t*1.5)});const k=(u-d*.3)/(d*.36);C(3.2-.5*k,5.1,-6.2+.5*k,.2,2.6,2.6,44)}
- else{drive(0,1.5,'daze','plate');C(2.4,2.6,1.6,2.4,2.1,4.1,38)}}],
+ else{drive(0,1.5,'daze','plate');C(2.4,2.9,.2,2.4,2.1,4.1,46)}}],
 // 9: New Year's was last night!
 [s0(9)-.1,(t,u)=>{on('home');const tk=talking(t,9);stand(mom,-3.2,4.5,PI-.25,{la:tk?-.5-.4*abs(sin(t*6)):0,ra:tk?-.5-.4*abs(sin(t*6+1)):0,laz:.5,raz:.5});mom.f.material=face(tk?'angryT':'angry',0);drive(0,1.5,'daze','plate',{steer:0});C(-1.9,3.6,1.6,-3.2,3.15,4.5,34,0,.03)}],
 // 10: wait... it's New Year's again?
