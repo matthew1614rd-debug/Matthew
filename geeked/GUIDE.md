@@ -10,7 +10,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - Music note: a song from the YouTube app (like "Voyage Voyage") can only be added by the owner when posting from the app. A Zapier upload goes out with no music. Never use Zapier's default connection (Story Books 14) or 021940fe-2bc1-805f-8749-dc047965fc14 (Storyteller15). Always check the connection with Find Channel returns UCnN1-go6iZkc5bv75SNlubA before an upload.
 
 ## Format
-3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps, **25 to 40 seconds**.
+3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps. **Any length under 60 seconds** (owner's call, Jan 1, 2027): never trim a script to hit a shorter target.
 - The narrator talks to the viewer as "you". The viewer is the geeked guy, who sees an everyday moment through a slow, dreamy, overthinking haze.
 - Line 1 is the hook and matches the title: "You're geeked as fuck, and [everyday situation]." The situation is on screen in the first frame. The voice says it in full; the caption shows "f*ck" (owner's call, Jan 1, 2027).
 - Audience: 16 and over (owner's call, Jan 1, 2027). Uploads are never "made for kids".
