@@ -41,16 +41,16 @@ const SH=[
 [s0(5)-.1,(t,u)=>{scene();const d=dur(5),x=-1+u*9,z=lerp(0,4.6,ease((u-.3)/.9));carAt(x,z,-.35*sin(PI*cl((u-.3)/.9)),{roll:u>1.0?.05*sin(t*30):0,e:'flat'});rider('wide',{nb:1});
  const hit=d*.75;if(u>hit)cans.forEach((c,i)=>{const q=u-hit;c.position.set(14+i*2.2+q*6,max(0,6*q-12*q*q+.0),6.4+q*3);c.rotation.set(q*6,0,q*5)});C(x-6,5.2,-13,x+4,1.6,2,44,0,u>1?.05:0)}],
 // 6: WHAT THE FUCK
-[s0(6)-.1,(t,u)=>{scene();carAt(16,4.6,0,{roll:.05*sin(t*30),e:'flat'});rider('yell',{nb:1,la:-2.4+.3*sin(t*12),ra:-2.4+.3*sin(t*12+1)});C(16-.55,3.35,4.6+.95,16-1.9,3.15,4.6+.95,40,0,.04)}],
+[s0(6)-.1,(t,u)=>{scene();carAt(16,4.6,0,{roll:.05*sin(t*30),e:'flat'});rider('yell',{nb:1,la:-2.4+.3*sin(t*12),ra:-2.4+.3*sin(t*12+1)});C(16-.45,3.4,4.6+.95,16-1.9,3.15,4.6+.95,52,0,.04)}],
 // 7: "Relax, I've been driving for 30 years."
-[s0(7)-.1,(t,u)=>{scene();const tk=talking(t,7);carAt(20,4.6,0,{hy:-2.5,e:tk?'flatT':'smug'});rider('wide',{nb:1});C(20-2.3,3.7,4.6+.9,20+.3,3.2,4.6-.95,38)}],
+[s0(7)-.1,(t,u)=>{scene();const tk=talking(t,7);carAt(20,4.6,0,{hy:-1.28,e:tk?'flatT':'smug'});rider('wide',{nb:1});C(20+1.0,3.6,4.6+1.4,20+.3,3.2,4.6-.95,38)}],
 // 8: INTO A MAILBOX FOR 30 YEARS
 [s0(8)-.1,(t,u)=>{scene();const x=lerp(MX-9,MX+3,cl(u/1.2));carAt(x,4.6,0,{e:'flat'});rider('yell',{nb:1});if(x>MX-3.6){const q=u-(1.2*5.4/12);mbox.position.set(MX+q*5,2.1+7*q-9*q*q,6.2+q*2);mbox.rotation.set(q*7,q*3,q*5);post.rotation.z=-.8;
  mail.forEach((m,i)=>{const a=i*2.4;m.visible=true;m.position.set(MX+q*(2+i%4),2.4+q*(3+(i%3))-3*q*q,6.2+cos(a)*q*2);m.rotation.set(q*9+i,i,q*4)});ov.push({k:'tag',n:'30 YEARS',u:q,w:520,z:120,y:300})}else post.rotation.z=0;C(MX+7,3.8,1.2,MX-1,2.6,5.4,46,0,x>MX-3.6?.06:0)}],
 // 9: he asks you to read the GPS
-[s0(9)-.1,(t,u)=>{scene();post.rotation.z=-.8;mbox.visible=false;carAt(40,4.6,0,{ra:-3.0,raz:.3,hy:-1.2,e:'flat'});rider('side',{nb:1});car.updateWorldMatrix(true,true);const p=new T.Vector3(-.7,3.9,-.5).applyMatrix4(car.matrixWorld);at(phone,p.x,p.y,p.z,0,-PI/2,.15*sin(t*3));C(40-.1,3.8,4.6+2.3,40-1.2,3.6,4.6,42)}],
+[s0(9)-.1,(t,u)=>{scene();post.rotation.z=-.8;mbox.visible=false;carAt(40,4.6,0,{ra:-3.0,raz:.3,hy:-1.2,e:'flat'});rider('side',{nb:1});car.updateWorldMatrix(true,true);const p=new T.Vector3(-.7,3.9,-.5).applyMatrix4(car.matrixWorld);at(phone,p.x,p.y,p.z,0,-PI/2,.15*sin(t*3));C(40+.2,3.8,4.6+1.5,40-1.3,3.6,4.6+.3,46)}],
 // 10: NAH BRO YOU'RE THE DRIVER, WHY AM I THE PILOT
-[s0(10)-.1,(t,u)=>{scene();post.rotation.z=-.8;mbox.visible=false;const d=dur(10);if(u<d*.62){carAt(46,4.6,0,{roll:.05*sin(t*28),e:'flat'});rider('yell',{nb:1,la:-2.5+.3*sin(t*12),ra:-2.5+.3*sin(t*12+1)});C(46-.55,3.35,4.6+.95,46-1.9,3.15,4.6+.95,38,0,.04)}
+[s0(10)-.1,(t,u)=>{scene();post.rotation.z=-.8;mbox.visible=false;const d=dur(10);if(u<d*.62){carAt(46,4.6,0,{roll:.05*sin(t*28),e:'flat'});rider('yell',{nb:1,la:-2.5+.3*sin(t*12),ra:-2.5+.3*sin(t*12+1)});C(46-.45,3.4,4.6+.95,46-1.9,3.15,4.6+.95,50,0,.04)}
  else{const k=u-d*.62;carAt(50+k*10,2.3+2.3*sin(k*5),.4*cos(k*5),{e:'flat'});rider('yell',{nb:1});C(44,4.5,-9,52+k*8,2,2,44)}}],
 ];
 captions({white:[7]});
