@@ -3,8 +3,9 @@
 Second channel, started January 1, 2027. It is separate from the "studio/" channel: its own episodes, its own tracker (animals/episodes.json) and its own media branch. Never upload these videos to the studio channel, and never upload studio videos here.
 
 ## Status
-- **Posting: OFF.** The new YouTube channel is not linked to Windsor.ai yet. Until the owner says posting is on, finish videos and mark them "ready" only. Change this line only on the owner's word.
-- Windsor account for this channel: not connected yet (the studio channel is Windsor account 281758; never post animal videos there).
+- **Posting: OFF.** Until the owner says posting is on, finish videos and mark them "ready" only. Change this line only on the owner's word.
+- This channel: **Storyteller15**, Windsor.ai YouTube account **311038** (linked Jan 1, 2027). The studio channel is Windsor account 281758; never post animal videos there.
+- Before the first upload, ask the owner how to set "made for kids" for these videos.
 
 ## Format: AI animal mini-stories
 Blocky 3D animal comedy Shorts, 1080x1920, 30 fps, **25 to 30 seconds** (about 65 to 75 spoken words). An animal causes a problem in the first frame and the story pays off fast.
