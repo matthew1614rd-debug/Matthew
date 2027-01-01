@@ -1,0 +1,13 @@
+from sfx import *
+for i in range(1,len(L)): whoosh(st(i)-.08,.25,.18)
+emphasis_thumps()
+boing(st(2)+.5); boing(st(2)+.75,.15)
+for j in range(4): whoosh(st(4)+j*.35,.3,.2)
+ding([72,79],st(7),.1)
+for j in range(3): beep(st(9)+j*.35,.12,880+j*220,.16)
+puff(st(9)+(en(9)-st(9))*.62); whoosh(st(9)+(en(9)-st(9))*.6,.5,.5)
+whoosh(st(10),.6,.5)
+steps(st(11),en(11)-st(11),.06,.16)
+sparkle(st(13)+.3)
+wah(en(14)-.3,[62,61,60,58])
+finish()
