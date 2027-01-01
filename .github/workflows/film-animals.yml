@@ -37,6 +37,7 @@ jobs:
       - name: Set up studio
         if: steps.pick.outputs.folders != ''
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           bash studio/setup.sh
           ls -la /usr/bin/google-chrome
           git config --global user.name Claude
