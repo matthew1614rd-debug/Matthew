@@ -12,7 +12,7 @@ except Exception as ex:
     print('voice blend unavailable, using am_puck:',ex); NV='am_puck'
 F=('am_liam',1.1)     # friend in the back seat
 MOM=('af_bella',1.08) # mom
-L=[('hook',N,"You're geeked as fuck... and it's your first New Year's Eve... as the driver.",.45),
+L=[('hook',N,"You're geeked as fuck... and it's your first New Year's Eve as the driver.",.45),
 ('hands',N,"Everybody's counting on you. Both hands... on the wheel.",.45),
 ('friend',F,"Bro, you're the best driver ever!",.4),
 ('mirror',N,"Mirrors... Blinker... Smooth...",.25),
