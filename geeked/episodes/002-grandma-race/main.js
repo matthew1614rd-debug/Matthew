@@ -41,7 +41,7 @@ const SH=[
 [s0(9)-.1,(t,u)=>{on('st');const d=dur(9),g=d*.62;if(u<g){granny(SX-.4,-1.5,PI/2,'angry',{band:1,lean:.35,ll:-.6,rl:.6,la:.9,ra:-.9,by:-.25});ov.push({k:'tag',n:String(min(3,1+Math.floor(u/(g/3)))),u:(u%(g/3)),w:260,z:150})}else{dust(SX-.4,-1.5,u-g,18,1.1)}
  guy(SX-.4,0,1.5,PI/2,u<g?'daze':'wide',{nb:u>=g});C(SX-4,3.8,-8.5,SX,2.3,0,40,0,u>g?.08*exp(-(u-g)*5):0)}],
 // 10: you turn around and she's already at the finish line
-[s0(10)-.1,(t,u)=>{on('st');const z=ease(u/1.2);guy(SX-.4,0,1.5,PI/2,'wide',{nb:1});granny(FX+.8,-.5,-PI/2,'smug',{band:1,la:-2.9+.3*sin(t*8),ra:.2});C(SX-3.2,5.6,4.6,lerp(SX+6,FX,z),lerp(3.2,2.6,z),lerp(1.5,-.5,z),lerp(44,9,z))}],
+[s0(10)-.1,(t,u)=>{on('st');const z=ease(u/1.2);guy(SX-.4,0,1.5,PI/2,'wide',{nb:1});granny(FX+.8,-.5,-PI/2,'smug',{band:1,la:-2.9+.3*sin(t*8),ra:.2});C(SX-3.2,4.3,4.4,lerp(SX+6,FX,z),lerp(3.4,2.6,z),lerp(1.5,-.5,z),lerp(44,9,z))}],
 // 11: 78 years old and running like she owes the IRS money
 [s0(11)-.1,(t,u)=>{on('st');const d=dur(11),x=SX+(FX-SX)*cl(u/d);granny(x,-1.5,PI/2,'angry',{band:1,lean:.35,nb:1});walk(gma,t*32,1.15);gma.b.position.y=abs(sin(t*32))*.25;speed(x,2.2,-1.5);dust(x-1.5,-1.5,(u*2)%1,6,.5);
  if(u>.3)ov.push({k:'tag',n:'AGE: 78',u:u-.3,w:520,z:120,y:300});C(x+4.5,3.3,-6.5,x,2.6,-1.5,40)}],
