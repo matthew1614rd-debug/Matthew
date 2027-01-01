@@ -22,7 +22,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - Reuse these exact looks. Add new recurring people here the first time they appear.
 
 ## Voices (Kokoro)
-- Narrator: **a 50/50 blend of am_puck and am_onyx, speed 0.8, stretched only 4% (STRETCH=1.04)**. Deep-ish but loose, lazy and goofy, never dark. The high feel comes from slow speed, long pauses and "..." inside the lines, not from lowering the pitch (too much lowering made words sound odd and menacing). Countdowns and lists are recorded one word at a time with pauses (see the "count" line in 001's voice.py). Keep it on every episode. Never copy another creator's voice.
+- Narrator: **a 50/50 blend of am_puck and am_onyx, speed 0.8, stretched only 4% (STRETCH=1.04)**. Deep-ish but loose, lazy and goofy, never dark. The high feel comes from slow speed, long pauses and "..." inside the lines, not from lowering the pitch (too much lowering made words sound odd and menacing). Countdowns and short lists ("Mirrors... Blinker... Smooth...") are recorded one word at a time with even pauses and no long gap after (see the "count" and "mirror" lines in 001-paper-plate-driver-nomusic/voice.py). Keep it on every episode. Never copy another creator's voice.
 - Mom: af_bella 1.08. Friend: am_liam 1.1.
 
 ## Content rules

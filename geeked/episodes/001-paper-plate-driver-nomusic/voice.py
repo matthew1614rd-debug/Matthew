@@ -15,7 +15,7 @@ MOM=('af_bella',1.08) # mom
 L=[('hook',N,"You're geeked as fuck... and it's your first New Year's Eve... as the driver.",.45),
 ('hands',N,"Everybody's counting on you. Both hands... on the wheel.",.45),
 ('friend',F,"Bro, you're the best driver ever!",.4),
-('mirror',N,"Mirrors. Blinker. Smooth.",.5),
+('mirror',N,"Mirrors... Blinker... Smooth...",.25),
 ('fw',N,"Fireworks everywhere... The road is so... pretty.",.5),
 ('sky',N,"Then a voice... comes from the sky.",.35),
 ('mom',MOM,"What are you doing?",.55),
@@ -30,7 +30,7 @@ for i,(sc,(v,s),tx,g) in enumerate(L):
     vv=NV if v=='NARR' else v
     def say(x):
         b,_=k.create(x,voice=vv,speed=s,lang='en-us'); idx=np.where(np.abs(b)>.012)[0]; return b[max(0,idx[0]-300):idx[-1]+1000]
-    if sc=='count': a=np.concatenate(sum([[say(w),np.zeros(int(.55*sr))] for w in tx.split()],[])[:-1])  # one word at a time, slow
+    if sc in('count','mirror'): a=np.concatenate(sum([[say(w),np.zeros(int((.55 if sc=='count' else .4)*sr))] for w in tx.split()],[])[:-1])  # one word at a time, evenly spaced
     else: a=say(tx)
     if (v,s)==N: a=resample(a,int(len(a)*STRETCH))
     idx=np.where(np.abs(a)>.012)[0]; a=a[max(0,idx[0]-300):idx[-1]+1000]; a=a/np.abs(a).max()*.87
