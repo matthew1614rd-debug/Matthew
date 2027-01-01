@@ -49,7 +49,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 
 ## Making an episode
 Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filming runs on GitHub ("Film geeked episodes").
-1. Copy the newest folder (001-paper-plate-driver-nomusic is the model) to geeked/episodes/NNN-short-name. Make one version only, with no music.
+1. Copy 002-grandma-race (the model) to geeked/episodes/NNN-short-name, with the current geeked/shared/ files. Make one version only, with no music.
 2. Write the lines in voice.py, the shots in main.js and the sound in audio.py. Shots and sounds are keyed to line numbers (s0(i), e0(i), st(i)).
 3. Check syntax: `cp main.js /tmp/c.mjs && node --check /tmp/c.mjs`.
 4. Push to main. The workflow records the voice, films, and adds NNN-short-name.mp4 to media-geeked and geeked-preview (about 6 minutes).
@@ -59,3 +59,12 @@ Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filmi
 ## Title, description, tags
 - Title: "You're geeked asf and [situation]" (the title keeps "asf"), one emoji, #shorts. Under 60 characters.
 - Description: one line plus the comment question, then #shorts #geeked #animation #funny and one topic tag.
+
+## Owner's style notes (Jan 1, 2027, these win over older lines above)
+- Same 3D character in an **orange hoodie** (dreads, droopy red-veined eyes). Episode 001 used purple; from 002 on he is orange.
+- **Deep, casual male narration with fast delivery and random emphasis.** Narrator blend at speed 1.05, stretch 1.03, short gaps (geeked/shared/voicekit.py). All-caps words are shouted on screen and spoken in lower case so the voice engine doesn't spell them.
+- **Huge yellow subtitles with black outlines**; all-caps lines shake; swears are spelled out in the voice and censored on screen (f*ck, b*tch).
+- **Quick zooms on words like "BRO", "NAH", "WHAT THE FUCK"** with a thump sound (base.js zoomAt, sfx.py emphasis_thumps).
+- **A new visual gag every 2 to 3 seconds** (one shot per line, split long lines). No long introductions: straight into the situation.
+- The owner may send his own scripts. Use them as written; only change what the rules here require (for example a college or office setting instead of a school, so the character never reads as under 18).
+- Shared code: copy geeked/shared/base.js, voicekit.py and sfx.py into each new episode folder (the film server only serves the episode folder). 002-grandma-race is the model for new episodes.
