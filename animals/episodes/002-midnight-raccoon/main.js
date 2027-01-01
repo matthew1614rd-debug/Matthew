@@ -25,7 +25,7 @@ function garden(){const g=set('gard',true);g.add(box(60,.2,60,'#6fce5e',0,-.1,0,
 // house front, door at x=dx, z=-3; outdoor
 function porch(n,wall='#ffd166',trim='#c9822b',dx=0){const g=set(n,true);g.add(box(60,.2,60,'#5fbf52',0,-.1,0,0),box(3.2,.06,3.6,'#b98a5a',dx,.03,-1.2,.02));
  g.add(box(16,8,.5,wall,0,4,-3.2,.05),box(16.6,.5,1.2,trim,0,8.2,-3.0,.06));for(const x of[-4.5,4.5])g.add(box(1.6,1.8,.14,'#fff7ea',x+dx,3.6,-2.9,.04),box(1.35,1.55,.1,winM,x+dx,3.6,-2.85,.02));
- g.add(box(2.2,3.8,.18,'#fff7ea',dx,1.9,-2.92,.04));const d=G(box(1.8,3.5,.14,'#2f6fd8',.9,1.75,0,.03),sph(.1,'#f2b83a',1.6,1.75,.12));d.position.set(dx-.9,0,-2.82);g.add(d);g.d=d;
+ g.add(box(2.2,3.8,.18,'#fff7ea',dx,1.9,-2.92,.04));const hole=box(1.8,3.5,.04,'#2a1c14',dx,1.75,-2.8,.01);hole.visible=false;g.add(hole);g.hole=hole;const d=G(box(1.8,3.5,.14,'#2f6fd8',.9,1.75,0,.03),sph(.1,'#f2b83a',1.6,1.75,.12));d.position.set(dx-.9,0,-2.82);g.add(d);g.d=d;
  g.add(box(.9,.5,.06,'#3a2a20',dx,.28,-2.78,.02));g.add(cyl(.18,.24,.5,'#2b2333',dx+1.6,4.2,-2.8),cyl(.14,.14,.3,mat('#fff3b0',{emissive:'#ffd58a',emissiveIntensity:1.2}),dx+1.6,3.85,-2.8));g.lampAt=[dx+1.6,3.9,-2.2];
  g.add(tree(-7,-1,1.1),tree(7,0,1.0));for(let i=-3;i<4;i++)g.add(cloud(i*8,13,-22,1.5));return g}
 // four-legged animal builder: feet at y=0, faces +z
@@ -76,18 +76,19 @@ const pile=reg(G());S.add(pile);{const gold=mat('#ffc83a',{metalness:.6,roughnes
  for(let i=0;i<5;i++){const sp=G(box(.07,.05,.7,'#c8ccd6',0,0,0,.02),sph(.12,'#c8ccd6',0,0,.4));sp.scale.y=.5;sp.position.set(.2+i*.22,.08+i*.03,.2+(i%3)*.25);sp.rotation.y=i*.5;pile.add(sp)}
  pile.add(box(.7,.18,.5,'#7a4a2c',-.3,.12,-.1,.05),box(.5,.5,.5,'#2f8fd8',1.3,.25,-.2,.08),cyl(.22,.22,.1,'#ff4b6a',-1.4,.06,-.3));pile.position.set(0,.06,-.6)}
 const troph=reg(G(cyl(.3,.15,.45,'#ffc83a',0,.55,0,{metalness:.6,roughness:.3}),cyl(.08,.08,.25,'#ffc83a',0,.22,0,{metalness:.6,roughness:.3}),cyl(.25,.25,.1,'#ffc83a',0,.05,0,{metalness:.6,roughness:.3})));S.add(troph);
-const nightPorch=()=>{on('porch');night=1;lampOn=1;lamp.position.set(...ST.porch.lampAt);ST.porch.d.rotation.y=0};
+const door=(open)=>{ST.porch.d.visible=!open;ST.porch.hole.visible=open};
+const nightPorch=()=>{on('porch');night=1;lampOn=1;lamp.position.set(...ST.porch.lampAt);door(false)};
 const SH=[
 [0,(t,u)=>{nightPorch();const k=sin(u*14)>.3&&u<1.6;dp(rac,.2,-1.6,PI,'flat',{nb:1,lean:k?-.12:0});rac.legs[0].rotation.x=k?-1.6:0;blanket.visible=false;C(2.2,1.6,3.6-.4*u,.2,1.0,-1.9,40)}],
 [s0(1)-.1,(t,u)=>{nightPorch();dp(rac,.2+.03*sin(t*70),-1.6,-.2,'worry',{nb:1});blanket.visible=false;C(.0,1.1,.9-.2*u,.2,.9,-1.6,36)}],
-[s0(2)-.1,(t,u)=>{nightPorch();const o=ease(u/.5);ST.porch.d.rotation.y=1.6*o;gp(kid,0,-2.3,0,'happy',{la:-.6,ra:-.6});dp(rac,.2,-1.0,PI*.05,u>.7?'happy':'worry',{nb:1});blanket.visible=u>.7;C(1.4,2.6,5.2-.4*u,.1,1.6,-1.6,40)}],
-[s0(3)-.1,(t,u)=>{nightPorch();ST.porch.d.rotation.y=1.6;gp(kid,0,-2.3,0,'happy',{ra:-1.3,raz:-.1});dp(rac,.2,-1.0,0,'happy',{nb:1,wag:.5});blanket.visible=true;if(u>.55)mouthAt(rac,ck,1.4,0);else{kid.ra.updateWorldMatrix(true,false);const p=new T.Vector3(0,-1.1,.3).applyMatrix4(kid.ra.matrixWorld);at(ck,p.x,p.y,p.z,PI/2,0,0)}sparkles(.2,1.2,-.6,u,8,.6);C(1.0,2.2,3.6,.15,1.5,-1.4,38)}],
-[s0(4)-.1,(t,u)=>{nightPorch();ST.porch.d.rotation.y=1.6;gp(kid,0,-2.3,0,'happy',{ra:-.4,la:-2.8,laz:.3});blanket.visible=true;const run=u>.75;const bw=u<.7?sin(cl(u/.6)*PI):0;
+[s0(2)-.1,(t,u)=>{nightPorch();const o=ease(u/.5);door(o>.5);gp(kid,0,-2.3,0,'happy',{la:-.6,ra:-.6});dp(rac,.2,-1.0,PI*.05,u>.7?'happy':'worry',{nb:1});blanket.visible=u>.7;C(1.4,2.6,5.2-.4*u,.1,1.6,-1.6,40)}],
+[s0(3)-.1,(t,u)=>{nightPorch();door(true);gp(kid,0,-2.3,0,'happy',{ra:-1.3,raz:-.1});dp(rac,.2,-1.0,0,'happy',{nb:1,wag:.5});blanket.visible=true;if(u>.55)mouthAt(rac,ck,1.4,0);else{kid.ra.updateWorldMatrix(true,false);const p=new T.Vector3(0,-1.1,.3).applyMatrix4(kid.ra.matrixWorld);at(ck,p.x,p.y,p.z,PI/2,0,0)}sparkles(.2,1.2,-.6,u,8,.6);C(1.0,2.2,3.6,.15,1.5,-1.4,38)}],
+[s0(4)-.1,(t,u)=>{nightPorch();door(true);gp(kid,0,-2.3,0,'happy',{ra:-.4,la:-2.8,laz:.3});blanket.visible=true;const run=u>.75;const bw=u<.7?sin(cl(u/.6)*PI):0;
  dp(rac,.2+(run?(u-.75)*7:0),-1.0+(run?(u-.75)*1.5:0),run?PI/2.3:0,'happy',{nb:1,run:run?26:0,lean:bw*.5,hx:bw*.6});C(1.6,2.2,5.0,.8,1.2,-1.0,40)}],
-[s0(5)-.1,(t,u)=>{on('porch');pile.visible=true;const o=ease(u/.35);ST.porch.d.rotation.y=1.6*o;gp(mom,0,-2.3,0,u>.4?'shock':'flat',{la:u>.4?-2.6:0,ra:u>.4?-2.6:0,laz:.3,raz:.3,nb:1});C(0,2.6,5.6-.5*u,0,2.2,-2,40,0,u>.4?.06*exp(-(u-.4)*5):0)}],
-[s0(6)-.1,(t,u)=>{on('porch');pile.visible=true;ST.porch.d.rotation.y=1.6;gp(mom,0,-2.3,0,talking(t,6)?'yell':'angry',{la:-.3,ra:-1.2,raz:.6,nb:1});C(.8,3.2,3.2,0,2.8,-2.2,38)}],
-[s0(7)-.1,(t,u)=>{on('porch');pile.visible=true;const w=L[7].t1-L[7].t0,k=cl((t-L[7].t0)/w*3);C(-1.0+2.2*ease(u/(w+.2)),1.3,1.6,-1.0+2.2*ease(u/(w+.2)),.35,-.5,34);const lb=['KEYS','SPOONS','WALLET'][min(2,Math.floor(k))];ov.push({k:'lab',n:lb,u:((t-L[7].t0)/w*3)%1*.6,c:'#c2454d'})}],
-[s0(8)-.1,(t,u)=>{on('porch');pile.visible=true;ST.porch.d.rotation.y=1.6;gp(mom,-.7,-1.6,.4,'shock',{nb:1});gp(kid,.9,-1.6,-.4,'happy',{nb:1});dp(rac,-5.2,-.6,PI/3,'smug',{nb:1,wag:.6});C(1.4,3.0,6.4-.4*u,-1.2,1.6,-1.4,42)}],
+[s0(5)-.1,(t,u)=>{on('porch');pile.visible=true;const o=ease(u/.35);door(o>.5);gp(mom,0,-2.3,0,u>.4?'shock':'flat',{la:u>.4?-2.6:0,ra:u>.4?-2.6:0,laz:.3,raz:.3,nb:1});C(0,2.6,5.6-.5*u,0,2.2,-2,40,0,u>.4?.06*exp(-(u-.4)*5):0)}],
+[s0(6)-.1,(t,u)=>{on('porch');pile.visible=true;door(true);gp(mom,0,-2.3,0,talking(t,6)?'yell':'angry',{la:-.3,ra:-1.2,raz:.6,nb:1});C(.8,3.2,3.2,0,2.8,-2.2,38)}],
+[s0(7)-.1,(t,u)=>{on('porch');door(true);pile.visible=true;const w=L[7].t1-L[7].t0,k=cl((t-L[7].t0)/w*3);C(-1.0+2.2*ease(u/(w+.2)),1.3,1.6,-1.0+2.2*ease(u/(w+.2)),.35,-.5,34);const lb=['KEYS','SPOONS','WALLET'][min(2,Math.floor(k))];ov.push({k:'lab',n:lb,u:((t-L[7].t0)/w*3)%1*.6,c:'#c2454d'})}],
+[s0(8)-.1,(t,u)=>{on('porch');pile.visible=true;door(true);gp(mom,-.7,-1.6,.4,'shock',{nb:1});gp(kid,.9,-1.6,-.4,'happy',{nb:1});dp(rac,-5.2,-.6,PI/3,'smug',{nb:1,wag:.6});C(1.4,3.0,6.4-.4*u,-1.2,1.6,-1.4,42)}],
 [s0(9)-.1,(t,u)=>{nightPorch();blanket.visible=true;const x=lerp(4.5,.9,ease(u/1.6));dp(rac,x,-.8,-PI/2.2,'happy',{nb:1,run:u<1.6?24:0});mouthAt(rac,troph,1.6,0);C(1.4,1.7,4.6,x-.2,1.0,-.8,40);if(t>e0(9)-.2)ov.push({k:'cta',u:t-e0(9)+.2,a:'What should it',b:'bring next?'})}],
 ];
 // ---- captions (white = a character speaking, yellow = narrator)

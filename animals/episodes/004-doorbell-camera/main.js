@@ -74,19 +74,19 @@ const ck1=reg(cookie()),ck2=reg(cookie());
 const jar=reg(G(new T.Mesh(new T.CylinderGeometry(.42,.42,.9,24),new T.MeshStandardMaterial({color:'#cfefff',transparent:true,opacity:.45,roughness:.1})),cyl(.44,.44,.14,'#d8342c',0,.5,0)));for(let i=0;i<5;i++){const c=cyl(.3,.3,.07,'#c98a4a',0,-.35+i*.15,0);c.rotation.z=.2*(i%2);jar.add(c)}S.add(jar);
 const milk=reg(G(cyl(.2,.2,.7,'#ffffff',0,.35,0),cyl(.12,.15,.2,'#ffffff',0,.8,0),cyl(.13,.13,.08,'#2f8fd8',0,.93,0)));S.add(milk);
 const yardN=()=>{on('yard');night=1;lampOn=1;lamp.position.set(...ST.yard.lampAt);ST.yard.d.rotation.y=0;ST.yard.flap.rotation.x=0};
-const CAM=(n)=>{camMode={n};C(-3.4,3.3,-2.3,-1.2,.3,2.6,64)};
+const CAM=(n)=>{camMode={n};C(-3.2,6.2,-2.0,-.6,0,3.2,60)};
 const SH=[
-[0,(t,u)=>{yardN();CAM('NIGHT 1');const out_=ease(u/1.6);ST.yard.flap.rotation.x=u<1.6?-.9*sin(u/1.6*PI):0;dp(bis,-3,lerp(-3.4,-1.2,out_),0,'smug',{nb:1,run:u<1.6?12:0,lean:.1})}],
-[s0(1)-.1,(t,u)=>{yardN();CAM('NIGHT 1');const x=lerp(-3,0,ease(u/2));dp(bis,x,lerp(-1.2,.6,ease(u/2)),.9,'smug',{nb:1,run:10,s:1})}],
+[0,(t,u)=>{yardN();CAM('NIGHT 1');const out_=ease(u/1.6);ST.yard.flap.rotation.x=u<1.6?-.9*sin(u/1.6*PI):0;dp(bis,-3,lerp(-2.6,-.2,out_),.15,'smug',{nb:1,run:u<1.6?12:0,lean:.1})}],
+[s0(1)-.1,(t,u)=>{yardN();CAM('NIGHT 1');const x=lerp(-2.6,.4,ease(u/2));dp(bis,x,lerp(-.2,1.8,ease(u/2)),.9,'smug',{nb:1,run:10,s:1})}],
 [s0(2)-.1,(t,u)=>{yardN();dp(bis,-.6,.4,.5,'smug',{nb:1,run:10});mouthAt(bis,ck1,1.2,0);C(1.6,1.7,4.2,-.5,1.3,.4,38);camMode={n:'NIGHT 1'}}],
-[s0(3)-.1,(t,u)=>{yardN();CAM('NIGHT 2');dp(bis,lerp(-2.6,-.2,ease(u/1.4)),lerp(-1,.5,ease(u/1.4)),.9,'smug',{nb:1,run:10});mouthAt(bis,ck1,1.2,0);bis.updateWorldMatrix(true,true);ck2.visible=true;ck2.position.copy(ck1.position);ck2.position.y+=.12;ck2.rotation.copy(ck1.rotation);ck2.scale.copy(ck1.scale)}],
-[s0(4)-.1,(t,u)=>{yardN();CAM('NIGHT 3');dp(bis,lerp(-2.8,-.4,ease(u/1.8)),lerp(-1,.4,ease(u/1.8)),.9,'happy',{nb:1,run:7,roll:.08*sin(t*7)});mouthAt(bis,jar,1.2,0);jar.rotation.set(0,bis.rotation.y,0);jar.position.y-=.2}],
+[s0(3)-.1,(t,u)=>{yardN();CAM('NIGHT 2');dp(bis,lerp(-2.6,.2,ease(u/1.4)),lerp(0,1.8,ease(u/1.4)),.9,'smug',{nb:1,run:10});mouthAt(bis,ck1,1.2,0);bis.updateWorldMatrix(true,true);ck2.visible=true;ck2.position.copy(ck1.position);ck2.position.y+=.12;ck2.rotation.copy(ck1.rotation);ck2.scale.copy(ck1.scale)}],
+[s0(4)-.1,(t,u)=>{yardN();CAM('NIGHT 3');dp(bis,lerp(-2.8,.0,ease(u/1.8)),lerp(0,1.8,ease(u/1.8)),.9,'happy',{nb:1,run:7,roll:.08*sin(t*7)});mouthAt(bis,jar,1.2,0);jar.rotation.set(0,bis.rotation.y,0);jar.position.y-=.2}],
 [s0(5)-.1,(t,u)=>{yardN();const x=lerp(-3,-.8,ease(u/1.6));gp(gran,x,-.9,1.1,'worry',{lean:.12,hy:-.4});walk(gran,u*8,.35);C(-1.0,2.6,5.6,x+.6,2.0,-.6,40)}],
 [s0(6)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'flat',{lie:1,nb:1,hx:.15});ov.push({k:'lab',n:'PEPPER',u:u,c:'#2f6fd8'});C(3.2,2.0,3.2-.3*u,4.0,.9,-1.4,38)}],
 [s0(7)-.1,(t,u)=>{yardN();const st=u>.4&&u<1.3;dp(pep,4.0,-1.5,-.5,st?'worry':'flat',{lie:!st,nb:1,roll:st?.15*sin(t*12):0,y:st?-.15:0});C(3.0,2.0,3.0,4.0,1.0,-1.4,38)}],
-[s0(8)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,5.2,-.2,-2.0,'happy',{wag:1});at(jar,4.6,.45,-.6,0,0,0,1);heartsUp(4.5,2.4,-1.0,u,6);C(3.2,2.6,4.6,4.4,1.1,-1.0,40)}],
+[s0(8)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,5.4,-.4,-1.15,'happy',{wag:1});at(jar,4.75,.45,-.55,0,0,0,1);heartsUp(4.6,2.4,-1.0,u,6);C(2.4,2.7,4.8,4.6,1.1,-1.0,40)}],
 [s0(9)-.1,(t,u)=>{yardN();gp(gran,.2,-.2,-1.0,talking(t,9)?'happyT':'happy',{la:-1.6,laz:-.6,ra:-1.6,raz:-.6,nb:1});sparkles(.2,3.2,-.2,u,8,.6);C(-1.6,3.4,2.6,.1,3.0,-.3,36)}],
-[s0(10)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,5.3,-.5,-1.7,'happy',{lie:1,wag:1,nb:1});gp(gran,4.2,-2.9,0,'happy',{la:-.7,ra:-1.2,nb:1});at(milk,4.7,.06,-.2);heartsUp(4.5,2.6,-1.4,u,6);C(3.4,3.0,5.2-.3*u,4.4,1.6,-1.5,40);if(t>e0(10)-.2)ov.push({k:'cta',u:t-e0(10)+.2,a:'Should Pepper move',b:'in with them?'})}],
+[s0(10)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,5.5,-.6,-1.15,'happy',{lie:1,wag:1,nb:1});gp(gran,4.6,-2.9,0,'happy',{la:-.7,ra:-1.2,nb:1});at(milk,4.8,.06,-.1);heartsUp(4.6,2.8,-1.4,u,6);C(2.6,3.6,5.6-.3*u,4.6,1.9,-1.4,40);if(t>e0(10)-.2)ov.push({k:'cta',u:t-e0(10)+.2,a:'Should Pepper move',b:'in with them?'})}],
 ];
 // ---- captions (white = a character speaking, yellow = narrator)
 const CH=[];L.forEach((l,k)=>{const ws=l.text.split(' '),wt=ws.map(w=>w.length+1.6+(/[.,!?]$/.test(w)?3:0));wt[wt.length-1]=max(2,wt.at(-1)-3);const s=wt.reduce((a,b)=>a+b);let t=l.t0;ws.forEach((w,i)=>{const d=(l.t1-l.t0)*wt[i]/s;CH.push({w:w.replace(/[.,]$/,''),a:t,b:t+d,q:l.v!='NARR',y:BIG.includes(k)});t+=d})});CH.forEach((c,i)=>{const n=CH[i+1];c.b=min(n?n.a:1e9,c.b+.28)});
