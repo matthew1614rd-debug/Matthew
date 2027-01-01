@@ -80,14 +80,14 @@ const nightPorch=()=>{on('porch');night=1;lampOn=1;lamp.position.set(...ST.porch
 const SH=[
 [0,(t,u)=>{nightPorch();const k=sin(u*14)>.3&&u<1.6;dp(rac,.2,-1.6,PI,'flat',{nb:1,lean:k?-.12:0});rac.legs[0].rotation.x=k?-1.6:0;blanket.visible=false;C(2.2,1.6,3.6-.4*u,.2,1.0,-1.9,40)}],
 [s0(1)-.1,(t,u)=>{nightPorch();dp(rac,.2+.03*sin(t*70),-1.6,-.2,'worry',{nb:1});blanket.visible=false;C(.0,1.1,.9-.2*u,.2,.9,-1.6,36)}],
-[s0(2)-.1,(t,u)=>{nightPorch();const o=ease(u/.5);ST.porch.d.rotation.y=-1.6*o;gp(kid,0,-2.3,0,'happy',{la:-.6,ra:-.6});dp(rac,.2,-1.0,PI*.05,u>.7?'happy':'worry',{nb:1});blanket.visible=u>.7;C(1.4,2.6,5.2-.4*u,.1,1.6,-1.6,40)}],
-[s0(3)-.1,(t,u)=>{nightPorch();ST.porch.d.rotation.y=-1.6;gp(kid,0,-2.3,0,'happy',{ra:-1.3,raz:-.1});dp(rac,.2,-1.0,0,'happy',{nb:1,wag:.5});blanket.visible=true;if(u>.55)mouthAt(rac,ck,1.4,0);else{kid.ra.updateWorldMatrix(true,false);const p=new T.Vector3(0,-1.1,.3).applyMatrix4(kid.ra.matrixWorld);at(ck,p.x,p.y,p.z,PI/2,0,0)}sparkles(.2,1.2,-.6,u,8,.6);C(.9,1.9,2.6,.15,1.3,-1.2,38)}],
-[s0(4)-.1,(t,u)=>{nightPorch();ST.porch.d.rotation.y=-1.6;gp(kid,0,-2.3,0,'happy',{ra:-.4,la:-2.8,laz:.3});blanket.visible=true;const run=u>.75;const bw=u<.7?sin(cl(u/.6)*PI):0;
+[s0(2)-.1,(t,u)=>{nightPorch();const o=ease(u/.5);ST.porch.d.rotation.y=1.6*o;gp(kid,0,-2.3,0,'happy',{la:-.6,ra:-.6});dp(rac,.2,-1.0,PI*.05,u>.7?'happy':'worry',{nb:1});blanket.visible=u>.7;C(1.4,2.6,5.2-.4*u,.1,1.6,-1.6,40)}],
+[s0(3)-.1,(t,u)=>{nightPorch();ST.porch.d.rotation.y=1.6;gp(kid,0,-2.3,0,'happy',{ra:-1.3,raz:-.1});dp(rac,.2,-1.0,0,'happy',{nb:1,wag:.5});blanket.visible=true;if(u>.55)mouthAt(rac,ck,1.4,0);else{kid.ra.updateWorldMatrix(true,false);const p=new T.Vector3(0,-1.1,.3).applyMatrix4(kid.ra.matrixWorld);at(ck,p.x,p.y,p.z,PI/2,0,0)}sparkles(.2,1.2,-.6,u,8,.6);C(1.0,2.2,3.6,.15,1.5,-1.4,38)}],
+[s0(4)-.1,(t,u)=>{nightPorch();ST.porch.d.rotation.y=1.6;gp(kid,0,-2.3,0,'happy',{ra:-.4,la:-2.8,laz:.3});blanket.visible=true;const run=u>.75;const bw=u<.7?sin(cl(u/.6)*PI):0;
  dp(rac,.2+(run?(u-.75)*7:0),-1.0+(run?(u-.75)*1.5:0),run?PI/2.3:0,'happy',{nb:1,run:run?26:0,lean:bw*.5,hx:bw*.6});C(1.6,2.2,5.0,.8,1.2,-1.0,40)}],
-[s0(5)-.1,(t,u)=>{on('porch');pile.visible=true;const o=ease(u/.35);ST.porch.d.rotation.y=-1.6*o;gp(mom,0,-2.3,0,u>.4?'shock':'flat',{la:u>.4?-2.6:0,ra:u>.4?-2.6:0,laz:.3,raz:.3,nb:1});C(0,2.6,5.6-.5*u,0,2.2,-2,40,0,u>.4?.06*exp(-(u-.4)*5):0)}],
-[s0(6)-.1,(t,u)=>{on('porch');pile.visible=true;ST.porch.d.rotation.y=-1.6;gp(mom,0,-2.3,0,talking(t,6)?'yell':'angry',{la:-.3,ra:-1.2,raz:.6,nb:1});C(.8,3.2,3.2,0,2.8,-2.2,38)}],
+[s0(5)-.1,(t,u)=>{on('porch');pile.visible=true;const o=ease(u/.35);ST.porch.d.rotation.y=1.6*o;gp(mom,0,-2.3,0,u>.4?'shock':'flat',{la:u>.4?-2.6:0,ra:u>.4?-2.6:0,laz:.3,raz:.3,nb:1});C(0,2.6,5.6-.5*u,0,2.2,-2,40,0,u>.4?.06*exp(-(u-.4)*5):0)}],
+[s0(6)-.1,(t,u)=>{on('porch');pile.visible=true;ST.porch.d.rotation.y=1.6;gp(mom,0,-2.3,0,talking(t,6)?'yell':'angry',{la:-.3,ra:-1.2,raz:.6,nb:1});C(.8,3.2,3.2,0,2.8,-2.2,38)}],
 [s0(7)-.1,(t,u)=>{on('porch');pile.visible=true;const w=L[7].t1-L[7].t0,k=cl((t-L[7].t0)/w*3);C(-1.0+2.2*ease(u/(w+.2)),1.3,1.6,-1.0+2.2*ease(u/(w+.2)),.35,-.5,34);const lb=['KEYS','SPOONS','WALLET'][min(2,Math.floor(k))];ov.push({k:'lab',n:lb,u:((t-L[7].t0)/w*3)%1*.6,c:'#c2454d'})}],
-[s0(8)-.1,(t,u)=>{on('porch');pile.visible=true;ST.porch.d.rotation.y=-1.6;gp(mom,-.7,-1.6,.4,'shock',{nb:1});gp(kid,.9,-1.6,-.4,'happy',{nb:1});dp(rac,-5.2,-.6,PI/3,'smug',{nb:1,wag:.6});C(1.4,3.0,6.4-.4*u,-1.2,1.6,-1.4,42)}],
+[s0(8)-.1,(t,u)=>{on('porch');pile.visible=true;ST.porch.d.rotation.y=1.6;gp(mom,-.7,-1.6,.4,'shock',{nb:1});gp(kid,.9,-1.6,-.4,'happy',{nb:1});dp(rac,-5.2,-.6,PI/3,'smug',{nb:1,wag:.6});C(1.4,3.0,6.4-.4*u,-1.2,1.6,-1.4,42)}],
 [s0(9)-.1,(t,u)=>{nightPorch();blanket.visible=true;const x=lerp(4.5,.9,ease(u/1.6));dp(rac,x,-.8,-PI/2.2,'happy',{nb:1,run:u<1.6?24:0});mouthAt(rac,troph,1.6,0);C(1.4,1.7,4.6,x-.2,1.0,-.8,40);if(t>e0(9)-.2)ov.push({k:'cta',u:t-e0(9)+.2,a:'What should it',b:'bring next?'})}],
 ];
 // ---- captions (white = a character speaking, yellow = narrator)
@@ -109,7 +109,7 @@ function camFx(t){const f=Math.floor(t*30);c2.save();c2.fillStyle='rgba(110,255,
 window.DUR=D.dur;window.starts=SH.map(s=>s[0]);
 window.shot=(t,q=.93)=>{T0=t;for(const k in ST)ST[k].visible=false;HIDE.forEach(o=>{o.visible=false;o.scale.setScalar(o.s0||1)});ov=[];bg=null;night=0;camMode=0;lampOn=0;
  let i=SH.length-1;while(i>0&&SH[i][0]>t+1e-6)i--;SH[i][1](t,t-SH[i][0]);
- const out=Object.values(ST).some(g=>g.visible&&g.out);sun.position.set(out?-7:2.5,out?13:9,out?12:11);sun.intensity=(out?2.5:2.1)*(1-.8*night);hemi.intensity=(out?1.75:1.85)*(1-.62*night);hemi.color.set(night>.5?'#8fa6ff':'#eaf5ff');
+ const out=Object.values(ST).some(g=>g.visible&&g.out);sun.position.set(out?-7:2.5,out?13:9,out?12:11);sun.intensity=(out?2.5:2.1)*(1-.8*night);hemi.intensity=(out?1.75:1.85)*(1-.72*night);hemi.color.set(night>.5?'#8fa6ff':'#eaf5ff');
  S.background.set(out?(night>.5?'#0b1030':'#7fd0ff'):'#22202c');S.fog.color.set(night>.5?'#0b1030':'#b5e4ff');if(bg)S.background.set(bg);winM.color.set('#8fd8ff').lerp(new T.Color(night>.5?'#ffd58a':'#101a44'),night>.5?.9:0);
  lamp.intensity=lampOn?6:0;R.render(S,cam);
  if(camMode){c2.filter='grayscale(1) brightness(1.35) contrast(1.2)';c2.drawImage(R.domElement,0,0);c2.filter='none';camFx(t)}else c2.drawImage(R.domElement,0,0);

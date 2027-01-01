@@ -74,7 +74,7 @@ const ck1=reg(cookie()),ck2=reg(cookie());
 const jar=reg(G(new T.Mesh(new T.CylinderGeometry(.42,.42,.9,24),new T.MeshStandardMaterial({color:'#cfefff',transparent:true,opacity:.45,roughness:.1})),cyl(.44,.44,.14,'#d8342c',0,.5,0)));for(let i=0;i<5;i++){const c=cyl(.3,.3,.07,'#c98a4a',0,-.35+i*.15,0);c.rotation.z=.2*(i%2);jar.add(c)}S.add(jar);
 const milk=reg(G(cyl(.2,.2,.7,'#ffffff',0,.35,0),cyl(.12,.15,.2,'#ffffff',0,.8,0),cyl(.13,.13,.08,'#2f8fd8',0,.93,0)));S.add(milk);
 const yardN=()=>{on('yard');night=1;lampOn=1;lamp.position.set(...ST.yard.lampAt);ST.yard.d.rotation.y=0;ST.yard.flap.rotation.x=0};
-const CAM=(n)=>{camMode={n};C(-3.2,4.8,-1.9,-.2,.4,1.6,58)};
+const CAM=(n)=>{camMode={n};C(-3.4,3.3,-2.3,-1.2,.3,2.6,64)};
 const SH=[
 [0,(t,u)=>{yardN();CAM('NIGHT 1');const out_=ease(u/1.6);ST.yard.flap.rotation.x=u<1.6?-.9*sin(u/1.6*PI):0;dp(bis,-3,lerp(-3.4,-1.2,out_),0,'smug',{nb:1,run:u<1.6?12:0,lean:.1})}],
 [s0(1)-.1,(t,u)=>{yardN();CAM('NIGHT 1');const x=lerp(-3,0,ease(u/2));dp(bis,x,lerp(-1.2,.6,ease(u/2)),.9,'smug',{nb:1,run:10,s:1})}],
@@ -84,9 +84,9 @@ const SH=[
 [s0(5)-.1,(t,u)=>{yardN();const x=lerp(-3,-.8,ease(u/1.6));gp(gran,x,-.9,1.1,'worry',{lean:.12,hy:-.4});walk(gran,u*8,.35);C(-1.0,2.6,5.6,x+.6,2.0,-.6,40)}],
 [s0(6)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'flat',{lie:1,nb:1,hx:.15});ov.push({k:'lab',n:'PEPPER',u:u,c:'#2f6fd8'});C(3.2,2.0,3.2-.3*u,4.0,.9,-1.4,38)}],
 [s0(7)-.1,(t,u)=>{yardN();const st=u>.4&&u<1.3;dp(pep,4.0,-1.5,-.5,st?'worry':'flat',{lie:!st,nb:1,roll:st?.15*sin(t*12):0,y:st?-.15:0});C(3.0,2.0,3.0,4.0,1.0,-1.4,38)}],
-[s0(8)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,2.6,-.5,1.2,'happy',{wag:1});at(jar,3.3,.45,-.9,0,0,0,1);heartsUp(3.4,2.2,-.9,u,6);C(2.2,2.4,3.6,3.4,1.2,-1.1,40)}],
+[s0(8)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,5.2,-.2,-2.0,'happy',{wag:1});at(jar,4.6,.45,-.6,0,0,0,1);heartsUp(4.5,2.4,-1.0,u,6);C(3.2,2.6,4.6,4.4,1.1,-1.0,40)}],
 [s0(9)-.1,(t,u)=>{yardN();gp(gran,.2,-.2,-1.0,talking(t,9)?'happyT':'happy',{la:-1.6,laz:-.6,ra:-1.6,raz:-.6,nb:1});sparkles(.2,3.2,-.2,u,8,.6);C(-1.6,3.4,2.6,.1,3.0,-.3,36)}],
-[s0(10)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,2.7,-.6,1.2,'happy',{lie:1,wag:1,nb:1});gp(gran,3.0,-2.6,.2,'happy',{la:-.7,ra:-1.2,nb:1});at(milk,3.6,.06,-1.0);heartsUp(3.5,2.4,-1.2,u,6);C(2.0,3.0,4.4-.3*u,3.4,1.5,-1.4,40);if(t>e0(10)-.2)ov.push({k:'cta',u:t-e0(10)+.2,a:'Should Pepper move',b:'in with them?'})}],
+[s0(10)-.1,(t,u)=>{yardN();dp(pep,4.0,-1.5,-.5,'happy',{lie:1,nb:1,wag:1});dp(bis,5.3,-.5,-1.7,'happy',{lie:1,wag:1,nb:1});gp(gran,4.2,-2.9,0,'happy',{la:-.7,ra:-1.2,nb:1});at(milk,4.7,.06,-.2);heartsUp(4.5,2.6,-1.4,u,6);C(3.4,3.0,5.2-.3*u,4.4,1.6,-1.5,40);if(t>e0(10)-.2)ov.push({k:'cta',u:t-e0(10)+.2,a:'Should Pepper move',b:'in with them?'})}],
 ];
 // ---- captions (white = a character speaking, yellow = narrator)
 const CH=[];L.forEach((l,k)=>{const ws=l.text.split(' '),wt=ws.map(w=>w.length+1.6+(/[.,!?]$/.test(w)?3:0));wt[wt.length-1]=max(2,wt.at(-1)-3);const s=wt.reduce((a,b)=>a+b);let t=l.t0;ws.forEach((w,i)=>{const d=(l.t1-l.t0)*wt[i]/s;CH.push({w:w.replace(/[.,]$/,''),a:t,b:t+d,q:l.v!='NARR',y:BIG.includes(k)});t+=d})});CH.forEach((c,i)=>{const n=CH[i+1];c.b=min(n?n.a:1e9,c.b+.28)});
@@ -107,7 +107,7 @@ function camFx(t){const f=Math.floor(t*30);c2.save();c2.fillStyle='rgba(110,255,
 window.DUR=D.dur;window.starts=SH.map(s=>s[0]);
 window.shot=(t,q=.93)=>{T0=t;for(const k in ST)ST[k].visible=false;HIDE.forEach(o=>{o.visible=false;o.scale.setScalar(o.s0||1)});ov=[];bg=null;night=0;camMode=0;lampOn=0;
  let i=SH.length-1;while(i>0&&SH[i][0]>t+1e-6)i--;SH[i][1](t,t-SH[i][0]);
- const out=Object.values(ST).some(g=>g.visible&&g.out);sun.position.set(out?-7:2.5,out?13:9,out?12:11);sun.intensity=(out?2.5:2.1)*(1-.8*night);hemi.intensity=(out?1.75:1.85)*(1-.62*night);hemi.color.set(night>.5?'#8fa6ff':'#eaf5ff');
+ const out=Object.values(ST).some(g=>g.visible&&g.out);sun.position.set(out?-7:2.5,out?13:9,out?12:11);sun.intensity=(out?2.5:2.1)*(1-.8*night);hemi.intensity=(out?1.75:1.85)*(1-.72*night);hemi.color.set(night>.5?'#8fa6ff':'#eaf5ff');
  S.background.set(out?(night>.5?'#0b1030':'#7fd0ff'):'#22202c');S.fog.color.set(night>.5?'#0b1030':'#b5e4ff');if(bg)S.background.set(bg);winM.color.set('#8fd8ff').lerp(new T.Color(night>.5?'#ffd58a':'#101a44'),night>.5?.9:0);
  lamp.intensity=lampOn?6:0;R.render(S,cam);
  if(camMode){c2.filter='grayscale(1) brightness(1.35) contrast(1.2)';c2.drawImage(R.domElement,0,0);c2.filter='none';camFx(t)}else c2.drawImage(R.domElement,0,0);
