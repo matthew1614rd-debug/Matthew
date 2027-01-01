@@ -128,7 +128,7 @@ const SH=[
 // 0: hook, the proud driver at night
 [0,(t,u)=>{carFront(t,u,'daze',{cheer:0})}],
 // 1: counting on you: face, then the hands on the wheel
-[s0(1)-.1,(t,u)=>{const d=e0(1)-s0(1);if(u<d*.5){carFront(t,u,'daze',{fov:26})}else{on('drive');scroll(t);fireworks(t);drive(-.9,.3,'daze','wheel',{steer:.06*sin(t*2)});friends(u,0);C(-.45,3.75,-1.35,-.9,2.25,-.6,34)}}],
+[s0(1)-.1,(t,u)=>{carFront(t,u,'daze',{fov:27-3*u,steer:.05*sin(t*2)})}],
 // 2: the friends in the back seat cheer
 [s0(2)-.1,(t,u)=>{on('drive');scroll(t);fireworks(t);drive(-.9,.3,'daze','wheel');friends(u,1);C(.35,4.35,-.95,.45,3.15,2.6,50)}],
 // 3: his eyes in the rear-view mirror, blinker ticking
