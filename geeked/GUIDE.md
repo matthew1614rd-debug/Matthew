@@ -12,13 +12,13 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - Line 1 is the hook and matches the title: "You're geeked as fuck, and [everyday situation]." The situation is on screen in the first frame. The voice says it in full; the caption shows "f*ck" (owner's call, Jan 1, 2027).
 - Audience: 16 and over (owner's call, Jan 1, 2027). Uploads are never "made for kids".
 - Middle: he takes the moment way too seriously, one small beat every 2 to 3 seconds.
-- Reveal: reality cuts in (usually Mom, or a stranger) and shows what is really going on.
+- Reveal: reality cuts in (usually Mom, or a stranger) and shows what is really going on. Keep the reveal to one simple, clear fact ("You never left the house"); the owner found the pillow reveal confusing.
 - Last line: a twist that makes people rewatch, then a comment question on screen. Try to end on the same picture as the start so it loops.
 
 ## Characters
 - **The geeked guy** ("you"): brown skin, messy dreads with a few gold beads, purple hoodie with white strings, jeans, white shoes. Droopy half-open red-veined eyes with red under-eye bags and rosy cheeks (face2() in episode 001). Faces: daze, side, side2, down, wide, happy.
 - **Mom**: same skin, pink robe, dark bun with pink curlers. Always catches him.
-- **The friends**: teal shirt with yellow spiky hair, and orange shirt with a black cap. In episode 001 they turn out to be pillows.
+- **The friends**: teal shirt with yellow spiky hair, and orange shirt with a black cap. In episode 001 they are only in his head.
 - Reuse these exact looks. Add new recurring people here the first time they appear.
 
 ## Voices (Kokoro)
@@ -33,7 +33,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - Original only: no characters, scripts, sounds or catchphrases from other creators. A trending premise is fine, but give it our own beats and twist.
 
 ## Premise list (cross off as used, never repeat)
-1. ~~New Year's Eve designated driver, the wheel is a paper plate and the friends are pillows (001).~~
+1. ~~New Year's Eve designated driver: the wheel is a paper plate and he never left the house (001).~~
 2. The self-checkout says "unexpected item in bagging area" and you think it means you personally. The helper is your math teacher, buying 40 bananas.
 3. The waiter says "enjoy your meal" and you say "you too". Then you can't stop thinking about it for a week, in one night.
 4. The dentist asks you a question with both hands in your mouth.

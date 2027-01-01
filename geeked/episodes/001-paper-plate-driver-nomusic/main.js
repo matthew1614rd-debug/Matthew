@@ -93,7 +93,7 @@ function fireworks(t,front=0,big=1){fw.forEach(a=>a.forEach(m=>m.visible=false))
  const lt=new T.Mesh(new T.PlaneGeometry(2.6,5.6),new T.MeshBasicMaterial({color:'#fff3d2'}));lt.position.set(-3.2,2.8,5.03);g.add(box(3.1,6.0,.12,'#ffffff',-3.2,3.0,5.08,.03),lt);const dr=box(2.6,5.6,.15,'#c2454d',0,0,0,.03);dr.position.set(-4.5,2.8,4.1);dr.rotation.y=1.3;g.add(dr);
  // couch with the two pillows
  g.add(box(5.2,1.0,2.0,'#4f9ad8',2.4,.8,4.0,.2),box(5.2,2.0,.6,'#3f86c4',2.4,1.9,4.9,.22),box(.6,1.5,2.0,'#3f86c4',-.05,1.0,4.0,.2),box(.6,1.5,2.0,'#3f86c4',4.85,1.0,4.0,.2));
- pilA.position.set(1.5,1.95,4.1);pilA.rotation.set(-.1,PI,0);pilB.position.set(3.3,1.95,4.1);pilB.rotation.set(-.1,PI,.05);g.add(pilA,pilB);
+ pilA.position.set(1.5,1.95,4.1);pilA.rotation.set(-.1,PI,0);pilB.position.set(3.3,1.95,4.1);pilB.rotation.set(-.1,PI,.05);
  // party leftovers
  const bn=sign(5.0,1.0,'#ffd23f',['HAPPY NEW YEAR'],'#7a2b8a',.7);bn.position.set(2.0,6.2,5.02);bn.rotation.y=PI;g.add(bn);
  [[5.2,'#ff5fa2'],[5.8,'#5fe3ff'],[-5.4,'#ffd23f']].forEach(([x,c],i)=>{g.add(sph(.55,c,x,4.6+i*.3,4.3),cyl(.02,.02,4.2,'#ffffff',x,2.3+i*.3,4.3))});
@@ -142,11 +142,11 @@ const SH=[
 [s0(6)-.08,(t,u)=>{if(u<.32&&Math.floor(u*22)%2==0){carFront(t,u,'wide',{})}else{on('home');const tk=talking(t,6);stand(mom,-3.2,4.5,PI-.25,{ra:-1.55,laz:.55,nb:1});mom.f.material=face(tk?'yell':'angry',0);drive(0,1.5,'wide','plate',{steer:0});C(-1.6,3.8,.2,-3.1,3.1,4.5,42,0,.09*exp(-u*4))}}],
 // 7: you look down
 [s0(7)-.1,(t,u)=>{on('home');stand(mom,-3.2,4.5,PI-.25,{laz:.55,raz:.55});mom.f.material=face('angry',0);drive(0,1.5,'down','plate',{steer:0,hx:.25*ease(u/.6)});C(.25,3.5,-1.5,0,3.0,1.5,30)}],
-// 8: it's a paper plate / the living room / your friends are pillows
+// 8: it's a paper plate / the living room / you never left the house
 [s0(8)-.1,(t,u)=>{on('home');const d=e0(8)-s0(8);stand(mom,-3.2,4.5,PI-.25,{laz:.55,raz:.55});mom.f.material=face('angry',bl()?1:0);
  if(u<d*.3){drive(0,1.5,'down','plate',{steer:0,hx:.25,lift:.25});C(.45,3.75,-1.35,0,2.45,.55,32)}
  else if(u<d*.66){drive(0,1.5,'daze','plate',{steer:.1*sin(t*1.5)});const k=(u-d*.3)/(d*.36);C(3.2-.5*k,5.1,-6.2+.5*k,.2,2.6,2.6,44)}
- else{drive(0,1.5,'daze','plate');C(2.4,2.9,.2,2.4,2.1,4.1,46)}}],
+ else{drive(0,1.5,'daze','plate',{steer:.08*sin(t*1.5)});const k=ease((u-d*.66)/(d*.34));C(lerp(1.2,2.0,k),lerp(4.0,8.5,k),lerp(-3.0,-8.5,k),0,2.2,1.8,lerp(40,48,k))}}],
 // 9: New Year's was last night!
 [s0(9)-.1,(t,u)=>{on('home');const tk=talking(t,9);stand(mom,-3.2,4.5,PI-.25,{la:tk?-.5-.4*abs(sin(t*6)):0,ra:tk?-.5-.4*abs(sin(t*6+1)):0,laz:.5,raz:.5});mom.f.material=face(tk?'angryT':'angry',0);drive(0,1.5,'daze','plate',{steer:0});C(-1.9,3.6,1.6,-3.2,3.15,4.5,34,0,.03)}],
 // 10: wait... it's New Year's again?

@@ -20,7 +20,7 @@ L=[('hook',N,"You're geeked as fuck... and it's your first New Year's Eve... as 
 ('sky',N,"Then a voice... comes from the sky.",.35),
 ('mom',MOM,"What are you doing?",.55),
 ('down',N,"You look down.",.5),
-('plate',N,"It's a paper plate. You're in the living room... Your friends... are pillows.",.45),
+('plate',N,"It's a paper plate. You're in the living room... You never left the house.",.45),
 ('mom2',MOM,"New Year's was last night!",.5),
 ('again',N,"Wait... So it's New Year's... again?",.45),
 ('count',N,"Ten... Nine... Eight...",.7)]
