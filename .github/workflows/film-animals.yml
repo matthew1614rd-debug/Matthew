@@ -1,0 +1,64 @@
+# Films animal channel episodes on GitHub's computers, which have the Chrome that studio/film.py needs.
+# - Push to main that changes animals/episodes/<folder>: films each changed folder and adds <folder>.mp4
+#   to the media-animals branch (animals/publish.sh). Nothing is uploaded to YouTube here.
+# - Manual run (workflow_dispatch): mode "sheet" makes a contact sheet of stills, mode "film" films one folder.
+#   Sheets and videos also go to the animals-preview branch so they can be checked.
+name: Film animal episodes
+on:
+  push:
+    branches: [main]
+    paths: ['animals/episodes/**']
+  workflow_dispatch:
+    inputs:
+      folder: {description: 'Episode folder, e.g. animals/episodes/001-biscuit-vase', required: true}
+      mode: {description: 'sheet or film', required: true, default: 'film'}
+      times: {description: 'Seconds for sheet stills, space separated', required: false, default: ''}
+permissions:
+  contents: write
+concurrency: {group: film-animals, cancel-in-progress: false}
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Pick folders
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "folders=${{ inputs.folder }}" >> "$GITHUB_OUTPUT"
+          else
+            F=$(git diff --name-only HEAD~1 HEAD -- animals/episodes | cut -d/ -f1-3 | sort -u | while read d; do [ -f "$d/main.js" ] && echo "$d"; done | tr '\n' ' ')
+            echo "folders=$F" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up studio
+        if: steps.pick.outputs.folders != ''
+        run: |
+          bash studio/setup.sh
+          ls -la /usr/bin/google-chrome
+          git config --global user.name Claude
+          git config --global user.email noreply@anthropic.com
+          git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
+      - name: Film
+        if: steps.pick.outputs.folders != ''
+        run: |
+          set -e
+          OUT=$(mktemp -d); MODE="${{ inputs.mode || 'film' }}"
+          for d in ${{ steps.pick.outputs.folders }}; do
+            n=$(basename "$d")
+            bash studio/build.sh "$d" voice
+            if [ "$MODE" = "sheet" ]; then
+              bash studio/build.sh "$d" sheet ${{ inputs.times || '0.3 1.0 3.0 5.5 8.0 10.5 12.5 14.3 16.0 17.5 20.0 23.0' }}
+              cp "$d/sheet.jpg" "$OUT/$n-sheet.jpg"
+            else
+              bash studio/build.sh "$d" film
+              cp "$d/final.mp4" "$OUT/$n.mp4"
+              bash animals/publish.sh "$OUT/$n.mp4"
+            fi
+          done
+          URL=https://github.com/${{ github.repository }}; P=$(mktemp -d)
+          if git ls-remote --exit-code --heads "$URL" animals-preview >/dev/null 2>&1; then git clone -q --depth 1 -b animals-preview "$URL" "$P"; else git init -q -b animals-preview "$P"; fi
+          cp "$OUT"/* "$P"/; cd "$P"; git add .; git commit -qm "Preview $(date -u +%F-%H%M)"; git push "$URL" HEAD:animals-preview
