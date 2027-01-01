@@ -3,8 +3,9 @@
 Started January 1, 2027. Separate from studio/ and animals/: its own episodes, tracker (geeked/episodes.json), workflow (.github/workflows/film-geeked.yml) and media branch (media-geeked). Never upload these videos to Story Books 14 or Storyteller15, and never upload their videos here.
 
 ## Status
-- **Posting: OFF.** The owner has not made the channel yet. Upload nothing until the owner creates it, connects it, and says to turn posting on.
-- Channel: not made yet. When it exists, record its name, channel id and the Zapier YouTube connection id here. Always check the connection with Find Channel before an upload.
+- **Posting: OFF.** Upload nothing until the channel is connected in Zapier and the owner says to turn posting on.
+- Channel: **Geeked ASF Toons**, handle @bangbangninergang-u7q, channel id **UCnN1-go6iZkc5bv75SNlubA** (made by the owner Jan 1, 2027).
+- Zapier YouTube connection: not connected yet. Record its id here once the owner connects it. Never use Zapier's default connection (Story Books 14) or 021940fe-2bc1-805f-8749-dc047965fc14 (Storyteller15). Always check the connection with Find Channel returns UCnN1-go6iZkc5bv75SNlubA before an upload.
 
 ## Format
 3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps, **25 to 40 seconds**.
