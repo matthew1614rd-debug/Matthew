@@ -32,23 +32,23 @@ const SH=[
 // 0: the fire alarm goes off
 [0,(t,u)=>{classroom(t);me2('daze');pose(fr,1.6,row(1).y,row(1).z,PI,{sit:1});faceOf(fr,'shock',0,{nb:1});C(1.5,5.2,-5.5+.5*u,0,2.6,2.5,44,0,.02)}],
 // 1: completely still
-[s0(1)-.1,(t,u)=>{classroom(t,u*.25);me2('daze',{nb:1});pose(fr,1.6,row(1).y,row(1).z,PI,{sit:1});faceOf(fr,'shock',0,{nb:1});C(0,row(1).y+3.2,row(1).z-2.3,0,row(1).y+3.0,row(1).z,30)}],
+[s0(1)-.1,(t,u)=>{classroom(t,0);me2('daze',{nb:1});pose(fr,1.6,row(1).y,row(1).z,PI,{sit:1});faceOf(fr,'shock',0,{nb:1});C(0,row(1).y+3.2,row(1).z-2.3,0,row(1).y+3.0,row(1).z,30)}],
 // 2: everyone runs out, you stare at the ceiling like it's giving you instructions
-[s0(2)-.1,(t,u)=>{const d=dur(2);classroom(t,.25+u*.35);if(u<d*.55){me2('side2',{hx:-.6,nb:1});pose(fr,1.6,row(1).y,row(1).z,PI,{sit:1});faceOf(fr,'shock',0,{nb:1});C(3.5,4.8,-4.8,0,3.0,2.5,42)}
+[s0(2)-.1,(t,u)=>{const d=dur(2);classroom(t,.25+u*.35);if(u<d*.55){me2('side2',{hx:-.6,nb:1});pose(fr,1.6,row(1).y,row(1).z,PI,{sit:1});faceOf(fr,'shock',0,{nb:1});C(-4.2,5.6,-4.4,0,3.0,2.5,42)}
  else{det.children[1].material.color.set(Math.floor(t*5)%2?'#ff2a2a':'#5a0a0a');sparkles(0,11.5,2.5,u,8,.8);ov.push({k:'tag',n:'???',u:u-d*.55,w:300,z:140,y:520});C(0,9.6,1.6,0,11.8,2.5,30)}}],
 // 3: your friend grabs your arm
-[s0(3)-.1,(t,u)=>{classroom(t,1);me2('daze',{la:-.9,laz:.9});pose(fr,1.3,row(1).y,row(1).z-.3,PI+.6,{ra:-1.4,raz:-.6,la:-.4,lean:.2*sin(t*12)});faceOf(fr,'worry',0,{nb:1});C(.6,row(1).y+3.5,row(1).z-3.6,.6,row(1).y+2.6,row(1).z,36)}],
+[s0(3)-.1,(t,u)=>{classroom(t,3);me2('daze',{la:-.9,laz:.9});pose(fr,1.3,row(1).y,row(1).z-.3,PI+.6,{ra:-1.4,raz:-.6,la:-.4,lean:.2*sin(t*12)});faceOf(fr,'worry',0,{nb:1});C(.6,row(1).y+3.5,row(1).z-3.6,.6,row(1).y+2.6,row(1).z,36)}],
 // 4: BRO WE GOTTA GO
-[s0(4)-.1,(t,u)=>{classroom(t,1);pose(fr,1.3,row(1).y,row(1).z-.3,PI+.3,{ra:-1.4,la:-2.5+.4*sin(t*14)});faceOf(fr,'yell',0,{nb:1});C(1.0,row(1).y+3.2,row(1).z-2.5,1.3,row(1).y+3.05,row(1).z-.3,30,0,.03)}],
+[s0(4)-.1,(t,u)=>{classroom(t,3);pose(fr,1.3,row(1).y,row(1).z-.3,PI+.3,{ra:-1.4,la:-2.5+.4*sin(t*14)});faceOf(fr,'yell',0,{nb:1});C(1.0,row(1).y+3.2,row(1).z-2.5,1.3,row(1).y+3.05,row(1).z-.3,30,0,.03)}],
 // 5: stand up, backpack on backwards, walk straight into a wall
-[s0(5)-.1,(t,u)=>{classroom(t,1);const d=dur(5),q=row(1);if(u<d*.42){guy(0,q.y,q.z,PI,'daze',{});pack.visible=u>d*.18;socks.forEach(s=>s.visible=false);C(0,q.y+3.4,q.z-3.2,0,q.y+2.4,q.z,36)}
+[s0(5)-.1,(t,u)=>{classroom(t,3);const d=dur(5),q=row(1);if(u<d*.42){guy(0,q.y,q.z,PI,'daze',{});pack.visible=u>d*.18;socks.forEach(s=>s.visible=false);C(0,q.y+3.4,q.z-3.2,0,q.y+2.4,q.z,36)}
  else{const k=cl((u-d*.42)/(d*.36)),x=lerp(0,-7.2,k),hit=k>=1;guy(x,q.y,q.z,-PI/2,hit?'wide':'daze',{nb:hit,lean:hit?-.25:0});if(!hit)walk(me,t*10,.5);pack.visible=true;socks.forEach(s=>s.visible=false);if(hit)stars(x,q.y+4.1,q.z,6,.8);C(x+.8,q.y+4.6,q.z-3.4,x-.8,q.y+2.7,q.z,42,0,hit?.08*exp(-(u-d*.78)*6):0)}}],
 // 6: then the professor starts yelling
-[s0(6)-.1,(t,u)=>{classroom(t,1);pose(prof,0,0,-5.5,.2,{la:-2.6+.4*sin(t*10),ra:-2.6+.4*sin(t*10+2)});faceOf(prof,'angry',0,{nb:1});C(1,4.2,-.5,0,3.0,-5.5,38)}],
+[s0(6)-.1,(t,u)=>{classroom(t,3);pose(prof,0,0,-5.5,.2,{la:-2.6+.4*sin(t*10),ra:-2.6+.4*sin(t*10+2)});faceOf(prof,'angry',0,{nb:1});C(1,4.2,-.5,0,3.0,-5.5,38)}],
 // 7: EVERYBODY STAY CALM!
-[s0(7)-.1,(t,u)=>{classroom(t,1);pose(prof,0,0,-5.5,.1,{la:-2.7+.4*sin(t*12),ra:-2.7+.4*sin(t*12+2)});faceOf(prof,'yell',0,{nb:1});C(.2,3.3,-3.2,0,3.15,-5.5,30,0,.04)}],
+[s0(7)-.1,(t,u)=>{classroom(t,3);pose(prof,0,0,-5.5,.1,{la:-2.7+.4*sin(t*12),ra:-2.7+.4*sin(t*12+2)});faceOf(prof,'yell',0,{nb:1});C(.2,3.3,-3.2,0,3.15,-5.5,30,0,.04)}],
 // 8: THE BUILDING IS BEEPING LIKE A MICROWAVE
-[s0(8)-.1,(t,u)=>{classroom(t,1);const d=dur(8);if(u<d*.5){guy(-6.8,row(1).y,row(1).z,PI,'yell',{nb:1,pack:1,la:-2.5,ra:-2.5});pack.visible=true;socks.forEach(s=>s.visible=false);C(-6.8,row(1).y+3.3,row(1).z-2.4,-6.8,row(1).y+3.1,row(1).z,32,0,.03)}
+[s0(8)-.1,(t,u)=>{classroom(t,3);const d=dur(8);if(u<d*.5){guy(-6.8,row(1).y,row(1).z,PI,'yell',{nb:1,pack:1,la:-2.5,ra:-2.5});pack.visible=true;socks.forEach(s=>s.visible=false);C(-6.8,row(1).y+3.3,row(1).z-2.4,-6.8,row(1).y+3.1,row(1).z,32,0,.03)}
  else{micro.children[2].visible=Math.floor(t*4)%2==0;C(-2.0,3.1,-1.4,-3.5,1.9,-5,34,0,.02)}}],
 // 9: you finally make it outside
 [s0(9)-.1,(t,u)=>{on('campus');red.intensity=0;const k=ease(u/1.6);guy(0,0,lerp(8,1,k),PI,'daze',{});walk(me,t*9,.5);pack.visible=true;socks.forEach(s=>s.visible=true);me.shoes.forEach(s=>s.visible=false);
