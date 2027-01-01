@@ -5,7 +5,8 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 ## Status
 - **Posting: OFF.** Upload nothing until the channel is connected in Zapier and the owner says to turn posting on.
 - Channel: **Geeked ASF Toons**, handle @bangbangninergang-u7q, channel id **UCnN1-go6iZkc5bv75SNlubA** (made by the owner Jan 1, 2027).
-- Zapier YouTube connection: not connected yet. Record its id here once the owner connects it. Never use Zapier's default connection (Story Books 14) or 021940fe-2bc1-805f-8749-dc047965fc14 (Storyteller15). Always check the connection with Find Channel returns UCnN1-go6iZkc5bv75SNlubA before an upload.
+- Zapier YouTube connection: **02c7c1fe-a953-8321-8345-c28e743c2e21** ("YouTube #4"), checked Jan 1, 2027: Find Channel returns UCnN1-go6iZkc5bv75SNlubA Geeked ASF Toons. ("YouTube #3", 02b4a123-6a0b-8591-955a-71df9c5f3533, is a second Storyteller15 connection: never use it here.)
+- Music note: a song from the YouTube app (like "Voyage Voyage") can only be added by the owner when posting from the app. A Zapier upload goes out with no music. Never use Zapier's default connection (Story Books 14) or 021940fe-2bc1-805f-8749-dc047965fc14 (Storyteller15). Always check the connection with Find Channel returns UCnN1-go6iZkc5bv75SNlubA before an upload.
 
 ## Format
 3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps, **25 to 40 seconds**.
