@@ -2,11 +2,11 @@
 
 This is the prompt for the scheduled daily run. It makes the day's Shorts and, only when posting is on, uploads one.
 
-1. Read animals/GUIDE.md and animals/episodes.json in the matthew1614rd-debug/matthew repo.
-2. Check this week's YouTube Shorts and TikTok trend roundups for animal formats, and (once the channel is linked) the channel's own views for the last 7 days.
-3. Pick 2 new premises from the 5 angles, following the rotation and "never repeat" rules.
-4. Write both scripts (25 to 30 seconds), build and film both episodes, and check them as the guide says.
-5. Put the files on the media-animals branch with `bash animals/publish.sh` (never studio/publish.sh, which replaces the studio channel's media branch) and add both to animals/episodes.json with "status": "ready". Push to main.
-6. If animals/GUIDE.md says "Posting: OFF", stop here and report the two titles.
-7. If posting is on, and only after checking that no animal upload went out today and that the studio channel's daily upload hasn't used today's Windsor limit: upload the oldest ready episode through Windsor.ai to Storyteller15, Windsor account 311038, only (never account 281758, the studio channel), at the time the guide names. Confirm the upload, set its video_id, remove "status", and push. Leave the other ready episode for the owner to schedule.
+1. Clone matthew1614rd-debug/Matthew and read animals/GUIDE.md and animals/episodes.json. Never repeat a premise in episodes.json.
+2. Check this week's YouTube Shorts and TikTok trend roundups for animal formats, and the channel's own views for the last 7 days (Windsor.ai YouTube account 311038).
+3. Pick 2 new premises from the 5 angles, following the rotation rules.
+4. Make both episodes as animals/GUIDE.md "Making an episode" says: write voice.py, main.js and audio.py, push, and let the "Film animal episodes" GitHub workflow film them. Check the stills of each video and fix until clean.
+5. Add both to animals/episodes.json with "status": "ready", file (the media-animals link), title, description and tags. Push to main.
+6. If animals/GUIDE.md says "Posting: OFF", upload nothing. Stop and report the two titles and video links.
+7. If posting is on, and no animal upload went out today, and the studio channel hasn't used today's Windsor upload: upload the oldest ready episode through Windsor.ai to Storyteller15, account 311038 only (never 281758), public and not made for kids. Confirm the upload, set its video_id, remove "status", and push. Leave the other ready episode for the owner.
 8. Report what was made and what was uploaded, with titles.

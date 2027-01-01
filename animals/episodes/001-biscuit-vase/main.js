@@ -82,10 +82,10 @@ const SH=[
 [s0(2)-.1,(t,u)=>{on('live');floorShards(TX-.3,TZ+.6,1);const a=u*7.5,r=1.5;const x=.6+r*cos(a),z=.2+r*sin(a);dp(x,z,-a,u<1.7?'yell':'worry',{run:22,nb:1});
  C(.2,5.2,8.6,.6,.8,.2,42,0,.05)}],
 // 3: the plan
-[s0(3)-.1,(t,u)=>{on('live');floorShards(TX-.3,TZ+.6,1);dp(.2,.9,.15,'smug',{wag:.5,hx:.05});sparkles(.2,2.6,1.9,u,10,1.0);C(.3,2.7,7.0-.5*u,.2,2.2,.9,38)}],
+[s0(3)-.1,(t,u)=>{on('live');floorShards(TX-.3,TZ+.6,1);dp(.2,.9,.15,'smug',{wag:.5,hx:.05});sparkles(.2,2.6,1.9,u,10,1.0);C(.3,2.3,7.4-.5*u,.2,1.45,.9,38)}],
 // 4: tape? too sticky. glue? perfect
 [s0(4)-.1,(t,u)=>{on('live');floorShards(TX-.3,TZ+.6,1);const k=t<s0(4)+(e0(4)-s0(4))*.5;dp(.2,.9,0,k?'angry':'happy',{hy:k&&u>.45?.35*sin(u*28):0,wag:k?0:.8});
- if(k)inMouth(tape,1);else inMouth(glue,1.1);if(!k)sparkles(.2,2.5,2.0,u,8,.8);C(.2,2.6,6.6,.15,2.1,.9,38)}],
+ if(k)inMouth(tape,1);else inMouth(glue,1.1);if(!k)sparkles(.2,2.5,2.0,u,8,.8);C(.2,2.3,7.0,.15,1.4,.9,38)}],
 // 5: every piece glued back
 [s0(5)-.1,(t,u)=>{on('live');const q=1-cl(u/1.55);if(q>0.02)floorShards(TX-.3,TZ+.6,q);else{at(vz,TX,TY,TZ);vz.gold.visible=true}
  dp(TX-1.2,TZ+1.3,.9,'happy',{wag:.9,hx:-.2});at(glue,TX-.6,.25,TZ+1.9,0,0,0,1.1);C(-.8,3.3,6.8-.5*u,TX-.4,1.6,TZ+.4,40)}],
@@ -99,10 +99,10 @@ const SH=[
  C(TX-1.0,3.6,TZ+6.6-.5*u,TX-.6,2.8,TZ+1.6,40)}],
 // 9: more beautiful than before
 [s0(9)-.1,(t,u)=>{on('live');const tk=talking(t,9);gp(TX-.2,TZ+1.6,-.35,tk?'flatT':'happy',{la:-1.2,ra:-1.2,laz:-.55,raz:-.55,nb:1});gran.updateWorldMatrix(true,true);const h=new T.Vector3(0,1.55,.95).applyMatrix4(gran.matrixWorld);at(vz,h.x,h.y-.2,h.z,0,-.35,0,.9);vz.gold.visible=true;sparkles(h.x,h.y,h.z,u,12,.9);
- dp(TX-3.0,TZ+.9,.7,'happy',{wag:1,hx:-.25});C(TX-1.4,3.5,TZ+4.6-.3*u,TX-.6,3.0,TZ+1.6,38)}],
+ dp(TX-3.0,TZ+.9,.7,'happy',{wag:1,hx:-.25});C(TX-1.4,3.3,TZ+5.8-.3*u,TX-.6,2.6,TZ+1.6,38)}],
 // 10: the hidden piece
-[s0(10)-.1,(t,u)=>{on('live');dp(-.8,.3,.3,'smug',{lie:1,nb:1,wag:.4,hx:.05});bis.updateWorldMatrix(true,true);const pw=new T.Vector3(0,-.62,.25).applyMatrix4(bis.legs[1].matrixWorld);const sd=shards[0];sd.visible=true;sd.position.set(pw.x,.05,pw.z);sd.rotation.set(0,.6,0);sd.scale.setScalar(1.8);
- const rv=ease((u-.9)/.8);C(lerp(1.4,1.0,rv),lerp(2.4,1.0,rv),lerp(6.2,4.4,rv),lerp(-.5,pw.x,rv),lerp(1.4,.2,rv),lerp(1.4,pw.z,rv),38);if(t>e0(10)-.2)ov.push({k:'cta',u:t-e0(10)+.2})}],
+[s0(10)-.1,(t,u)=>{on('live');dp(-.8,.3,.3,'smug',{lie:1,nb:1,wag:.4,hx:.05});bis.updateWorldMatrix(true,true);const pw=new T.Vector3(0,-.62,.25).applyMatrix4(bis.legs[1].matrixWorld);const sd=shards[1];sd.visible=true;sd.position.set(pw.x+.15,.05,pw.z+.3);sd.rotation.set(0,.6,0);sd.scale.setScalar(2.4);
+ const rv=ease((u-.9)/.8);C(lerp(1.4,1.2,rv),lerp(2.4,1.9,rv),lerp(6.2,5.6,rv),lerp(-.5,pw.x,rv),lerp(1.4,.6,rv),lerp(1.4,pw.z,rv),38);if(t>e0(10)-.2)ov.push({k:'cta',u:t-e0(10)+.2})}],
 ];
 
 // ---- captions

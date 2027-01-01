@@ -43,12 +43,15 @@ Rotate these 5 angles. Never run the same angle 3 times in a row:
 - Music drops out right before the payoff and the twist.
 
 ## Making an episode
-1. `bash studio/setup.sh`
-2. First episode: copy studio/episodes/006-what-if-sun-vanished to animals/episodes/001-short-name and rebuild the sets and characters. Later: copy the newest animal episode.
-3. Same steps as studio/GUIDE.md, "Making an episode", steps 3 to 7, using `bash studio/build.sh animals/episodes/NNN-short-name ...`.
-4. Check it is 25 to 30 seconds (never over 60) with sound.
-5. `bash animals/publish.sh <files>` adds videos to the "media-animals" branch and keeps earlier ones (it never touches "media", so the studio channel's ready files are safe).
-6. Add the episode to animals/episodes.json with "status": "ready", its file, title, description and tags, and push to main.
+Filming happens on GitHub's computers (workflow "Film animal episodes", .github/workflows/film-animals.yml), because they have the Chrome that studio/film.py needs. No local install is needed to make an episode.
+1. Copy the newest animal episode folder (001-biscuit-vase is the model) to animals/episodes/NNN-short-name.
+2. Write the lines in voice.py, the shots in main.js and the sound effects in audio.py. Shots and effects are keyed to line numbers (s0(i), e0(i), st(i)), so no local voice recording is needed.
+3. Check main.js syntax: `cp main.js /tmp/c.mjs && node --check /tmp/c.mjs`.
+4. Push to main. The workflow records the voice, films the episode and adds NNN-short-name.mp4 to the "media-animals" branch and the "animals-preview" branch. It takes about 6 minutes. Follow it with `gh api repos/matthew1614rd-debug/Matthew/actions/runs?per_page=3`.
+5. Download https://raw.githubusercontent.com/matthew1614rd-debug/Matthew/media-animals/NNN-short-name.mp4, pull 12 stills with ffmpeg across the video and look at them. Fix hidden faces, blocked action, captions over faces and anything in the wrong place, then push again. Repeat until clean. Check it is 25 to 30 seconds (never over 60) with sound.
+6. For a quick look without a full film, run the workflow by hand with mode "sheet" (stills go to the animals-preview branch as NNN-short-name-sheet.jpg).
+7. Add the episode to animals/episodes.json with "status": "ready", its file link, title, description and tags, and push.
+8. animals/publish.sh is what the workflow uses; never run studio/publish.sh for this channel.
 
 ## Title, description, tags
 - Title under 60 characters that repeats the hook, one emoji, then #shorts.
