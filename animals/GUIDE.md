@@ -3,7 +3,8 @@
 Second channel, started January 1, 2027. It is separate from the "studio/" channel: its own episodes, its own tracker (animals/episodes.json) and its own media branch. Never upload these videos to the studio channel, and never upload studio videos here.
 
 ## Status
-- **Posting: OFF.** Until the owner says posting is on, finish videos and mark them "ready" only. Change this line only on the owner's word.
+- **Posting: ON** (owner's word, Jan 1, 2027). Upload the oldest ready episode once a day.
+- Windsor.ai's free limit of 1 YouTube upload a day is shared by the whole team, so it covers both channels. The studio channel usually uses it around midnight Pacific. If Windsor says the limit is used, upload nothing more that day and report it; never upload this channel's videos through another account.
 - This channel: **Storyteller15**, Windsor.ai YouTube account **311038** (linked Jan 1, 2027). The studio channel is Windsor account 281758; never post animal videos there.
 - Uploads: **public**, **not made for kids** (owner's choice, Jan 1, 2027).
 
@@ -58,5 +59,5 @@ Filming happens on GitHub's computers (workflow "Film animal episodes", .github/
 - Description: one line plus the comment question, then 3 to 5 hashtags (#shorts #dog #animals #funny #animation).
 
 ## Daily plan
-- Target 2 Shorts a day. Windsor's free plan allows 1 YouTube upload a day; it may be shared with the studio channel, so check before counting on it. The second one can be scheduled in YouTube Studio by the owner.
+- Target 2 Shorts a day. Windsor's free plan allows 1 YouTube upload a day for both channels together. Zapier's YouTube connection is the studio channel (Story Books 14), not this one, so don't use it for this channel unless Storyteller15 is connected there and named.
 - Every Sunday: compare the week's views and average view time by angle, keep the 2 best, drop the weakest.
