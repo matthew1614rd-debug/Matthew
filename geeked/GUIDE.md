@@ -7,7 +7,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - Channel: not made yet. When it exists, record its name, channel id and the Zapier YouTube connection id here. Always check the connection with Find Channel before an upload.
 
 ## Format
-3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps, **25 to 35 seconds**.
+3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps, **25 to 40 seconds**.
 - The narrator talks to the viewer as "you". The viewer is the geeked guy, who sees an everyday moment through a slow, dreamy, overthinking haze.
 - Line 1 is the hook and matches the title: "You're geeked as fuck, and [everyday situation]." The situation is on screen in the first frame. The voice says it in full; the caption shows "f*ck" (owner's call, Jan 1, 2027).
 - Audience: 16 and over (owner's call, Jan 1, 2027). Uploads are never "made for kids".
@@ -22,7 +22,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - Reuse these exact looks. Add new recurring people here the first time they appear.
 
 ## Voices (Kokoro)
-- Narrator: **am_onyx, speed 1.0, then stretched 15% (STRETCH=1.15) with longer pauses**, so it sounds very deep, slow and high. Keep it on every episode. Never copy another creator's voice.
+- Narrator: **a 50/50 blend of am_puck and am_onyx, speed 0.8, stretched only 4% (STRETCH=1.04)**. Deep-ish but loose, lazy and goofy, never dark. The high feel comes from slow speed, long pauses and "..." inside the lines, not from lowering the pitch (too much lowering made words sound odd and menacing). Countdowns and lists are recorded one word at a time with pauses (see the "count" line in 001's voice.py). Keep it on every episode. Never copy another creator's voice.
 - Mom: af_bella 1.08. Friend: am_liam 1.1.
 
 ## Content rules
