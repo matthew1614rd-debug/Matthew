@@ -29,7 +29,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - The owner chose the high, spaced-out angle and knows YouTube may limit ads on these videos (Jan 1, 2027).
 - Comedy about the absurd situation and how he sees it. Never show or explain how to use anything: no real drug details, amounts, brands or where to get them.
 - No swearing beyond the "as fuck" in the hook.
-- Music: every episode is filmed twice. NNN-name has the original synth track from audio.py. NNN-name-nomusic has voice and effects only, so the owner can add a song (for example "Voyage Voyage") from the YouTube app's sound picker when posting, if the app offers it. Never put a real song into the video file ourselves.
+- Music: make **only the no-music version** (owner's call, Jan 1, 2027): voice and sound effects, no music bed, so the owner adds a song (for example "Voyage Voyage") in the YouTube app when posting. No music() calls in audio.py. Never put a real song into the video file ourselves.
 - Original only: no characters, scripts, sounds or catchphrases from other creators. A trending premise is fine, but give it our own beats and twist.
 
 ## Premise list (cross off as used, never repeat)
@@ -46,7 +46,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 
 ## Making an episode
 Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filming runs on GitHub ("Film geeked episodes").
-1. Copy the newest folder (001-paper-plate-driver is the model) to geeked/episodes/NNN-short-name, and a second copy to NNN-short-name-nomusic with the music() calls removed from audio.py.
+1. Copy the newest folder (001-paper-plate-driver-nomusic is the model) to geeked/episodes/NNN-short-name. Make one version only, with no music.
 2. Write the lines in voice.py, the shots in main.js and the sound in audio.py. Shots and sounds are keyed to line numbers (s0(i), e0(i), st(i)).
 3. Check syntax: `cp main.js /tmp/c.mjs && node --check /tmp/c.mjs`.
 4. Push to main. The workflow records the voice, films, and adds NNN-short-name.mp4 to media-geeked and geeked-preview (about 6 minutes).
