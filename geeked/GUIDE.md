@@ -3,7 +3,8 @@
 Started January 1, 2027. Separate from studio/ and animals/: its own episodes, tracker (geeked/episodes.json), workflow (.github/workflows/film-geeked.yml) and media branch (media-geeked). Never upload these videos to Story Books 14 or Storyteller15, and never upload their videos here.
 
 ## Status
-- **Posting: OFF.** Upload nothing until the channel is connected in Zapier and the owner says to turn posting on.
+- **Posting: the owner posts each episode himself from the YouTube app** (his choice, Jan 1, 2027), so he can add "Voyage Voyage". Never upload to this channel through Zapier, Windsor or anything else unless the owner changes this line.
+- Daily run (set up Jan 1, 2027, 11:43 AM PT): makes 1 no-music episode, saves it as /mnt/project-files/geeked/episode-NNN-short-name-no-music.mp4 and sends it to the owner.
 - Channel: **Geeked ASF Toons**, handle @bangbangninergang-u7q, channel id **UCnN1-go6iZkc5bv75SNlubA** (made by the owner Jan 1, 2027).
 - Zapier YouTube connection: **02c7c1fe-a953-8321-8345-c28e743c2e21** ("YouTube #4"), checked Jan 1, 2027: Find Channel returns UCnN1-go6iZkc5bv75SNlubA Geeked ASF Toons. ("YouTube #3", 02b4a123-6a0b-8591-955a-71df9c5f3533, is a second Storyteller15 connection: never use it here.)
 - Music note: a song from the YouTube app (like "Voyage Voyage") can only be added by the owner when posting from the app. A Zapier upload goes out with no music. Never use Zapier's default connection (Story Books 14) or 021940fe-2bc1-805f-8749-dc047965fc14 (Storyteller15). Always check the connection with Find Channel returns UCnN1-go6iZkc5bv75SNlubA before an upload.
