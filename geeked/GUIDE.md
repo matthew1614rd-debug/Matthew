@@ -9,27 +9,27 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 ## Format
 3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps, **25 to 35 seconds**.
 - The narrator talks to the viewer as "you". The viewer is the geeked guy, who sees an everyday moment through a slow, dreamy, overthinking haze.
-- Line 1 is the hook and matches the title: "You're geeked, and [everyday situation]." The situation is on screen in the first frame.
+- Line 1 is the hook and matches the title: "You're geeked asf, and [everyday situation]." The situation is on screen in the first frame. (voice.py speaks "asf" as "as eff"; the caption shows "asf".)
+- Audience: 16 and over (owner's call, Jan 1, 2027). Uploads are never "made for kids".
 - Middle: he takes the moment way too seriously, one small beat every 2 to 3 seconds.
 - Reveal: reality cuts in (usually Mom, or a stranger) and shows what is really going on.
 - Last line: a twist that makes people rewatch, then a comment question on screen. Try to end on the same picture as the start so it loops.
 
 ## Characters
-- **The geeked guy** ("you"): brown skin, messy dreads with a few gold beads, purple hoodie with white strings, jeans, white shoes. Droopy half-open eyes with pink under-eye bags and rosy cheeks (face2() in episode 001). Faces: daze, side, side2, down, wide, happy.
+- **The geeked guy** ("you"): brown skin, messy dreads with a few gold beads, purple hoodie with white strings, jeans, white shoes. Droopy half-open red-veined eyes with red under-eye bags and rosy cheeks (face2() in episode 001). Faces: daze, side, side2, down, wide, happy.
 - **Mom**: same skin, pink robe, dark bun with pink curlers. Always catches him.
 - **The friends**: teal shirt with yellow spiky hair, and orange shirt with a black cap. In episode 001 they turn out to be pillows.
 - Reuse these exact looks. Add new recurring people here the first time they appear.
 
 ## Voices (Kokoro)
-- Narrator: **am_puck, speed 0.98** (laid-back young male). Keep it on every episode. Never copy another creator's voice.
+- Narrator: **am_puck, speed 0.86, then stretched 7% (STRETCH=1.07) with longer pauses**, so it sounds slow, drowsy and high. Keep it on every episode. Never copy another creator's voice.
 - Mom: af_bella 1.08. Friend: am_liam 1.1.
 
-## Keep it ad-friendly (the goal is monetization)
-- The jokes are about the situation and his dreamy way of seeing it. No drugs, smoke, pills, bottles, drinking, or anything that shows how he got "geeked".
-- The look stays cartoon-tired (droopy lids, pink under-eye bags), not bloodshot or red-eyed.
-- No swearing, not even beeped. No tags like #fried or #high.
-- "Geeked" is slang that can mean high, so YouTube may still limit ads on some videos. Watch for the yellow $ icon in YouTube Studio. If many get limited, test titles like "You're so zoned out and...".
-- Music: original only, made in audio.py (dreamy 80s synth-pop feel). Never put "Voyage Voyage" or any other real song in the video file: Content ID claims send the ad money to the song's owner.
+## Content rules
+- The owner chose the high, spaced-out angle and knows YouTube may limit ads on these videos (Jan 1, 2027).
+- Comedy about the absurd situation and how he sees it. Never show or explain how to use anything: no real drug details, amounts, brands or where to get them.
+- No swearing beyond the "asf" in the hook.
+- Music: every episode is filmed twice. NNN-name has the original synth track from audio.py. NNN-name-nomusic has voice and effects only, so the owner can add a song (for example "Voyage Voyage") from the YouTube app's sound picker when posting, if the app offers it. Never put a real song into the video file ourselves.
 - Original only: no characters, scripts, sounds or catchphrases from other creators. A trending premise is fine, but give it our own beats and twist.
 
 ## Premise list (cross off as used, never repeat)
@@ -46,7 +46,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 
 ## Making an episode
 Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filming runs on GitHub ("Film geeked episodes").
-1. Copy the newest folder (001-paper-plate-driver is the model) to geeked/episodes/NNN-short-name.
+1. Copy the newest folder (001-paper-plate-driver is the model) to geeked/episodes/NNN-short-name, and a second copy to NNN-short-name-nomusic with the music() calls removed from audio.py.
 2. Write the lines in voice.py, the shots in main.js and the sound in audio.py. Shots and sounds are keyed to line numbers (s0(i), e0(i), st(i)).
 3. Check syntax: `cp main.js /tmp/c.mjs && node --check /tmp/c.mjs`.
 4. Push to main. The workflow records the voice, films, and adds NNN-short-name.mp4 to media-geeked and geeked-preview (about 6 minutes).
@@ -54,5 +54,5 @@ Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filmi
 6. Add it to geeked/episodes.json with "status": "ready", file link, title, description and tags.
 
 ## Title, description, tags
-- Title: "You're geeked and [situation]", one emoji, #shorts. Under 60 characters.
+- Title: "You're geeked asf and [situation]", one emoji, #shorts. Under 60 characters.
 - Description: one line plus the comment question, then #shorts #geeked #animation #funny and one topic tag.
