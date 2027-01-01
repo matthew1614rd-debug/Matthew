@@ -47,7 +47,7 @@ Rotate these 5 angles. Never run the same angle 3 times in a row:
 2. First episode: copy studio/episodes/006-what-if-sun-vanished to animals/episodes/001-short-name and rebuild the sets and characters. Later: copy the newest animal episode.
 3. Same steps as studio/GUIDE.md, "Making an episode", steps 3 to 7, using `bash studio/build.sh animals/episodes/NNN-short-name ...`.
 4. Check it is 25 to 30 seconds (never over 60) with sound.
-5. `bash animals/publish.sh <files>` puts videos on the "media-animals" branch (not "media", so the studio channel's ready files are safe).
+5. `bash animals/publish.sh <files>` adds videos to the "media-animals" branch and keeps earlier ones (it never touches "media", so the studio channel's ready files are safe).
 6. Add the episode to animals/episodes.json with "status": "ready", its file, title, description and tags, and push to main.
 
 ## Title, description, tags
