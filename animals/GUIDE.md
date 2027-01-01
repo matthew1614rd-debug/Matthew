@@ -1,0 +1,58 @@
+# Animal Shorts guide (new channel)
+
+Second channel, started January 1, 2027. It is separate from the "studio/" channel: its own episodes, its own tracker (animals/episodes.json) and its own media branch. Never upload these videos to the studio channel, and never upload studio videos here.
+
+## Status
+- **Posting: OFF.** The new YouTube channel is not linked to Windsor.ai yet. Until the owner says posting is on, finish videos and mark them "ready" only. Change this line only on the owner's word.
+- Windsor account for this channel: not connected yet (the studio channel is Windsor account 281758; never post animal videos there).
+
+## Format: AI animal mini-stories
+Blocky 3D animal comedy Shorts, 1080x1920, 30 fps, **25 to 30 seconds** (about 65 to 75 spoken words). An animal causes a problem in the first frame and the story pays off fast.
+
+Rotate these 5 angles. Never run the same angle 3 times in a row:
+1. **Pet mess, then a fix:** a pet breaks something, then repairs it in a satisfying way.
+2. **Kindness paid back:** someone helps a scary or wild animal, and it comes back with a reward.
+3. **Recurring characters:** the same animals in episodes, each a full mini story.
+4. **Animal point of view:** a tiny camera riding an ant, mole or scorpion into its hidden world.
+5. **Night-camera surprises:** grainy doorbell-cam style clips of animals doing funny things. Keep them clearly cartoon, so nobody takes them for real footage.
+
+## Script rules
+- 0-2 s: the hook. The problem or danger is already on screen and said in one line ("Biscuit just broke Grandma's favorite vase.").
+- 2-6 s: a ticking clock or a stake ("And Grandma gets home in ten minutes.").
+- Payoff by about 20 s. A new joke or cut every 2 to 3 seconds.
+- Last 2 s: a hidden detail or twist that makes people rewatch, then a soft comment question on screen ("Where should Biscuit hide it?").
+- Try to make the last frame match the first so the Short loops.
+- Hook types to rotate: surprise, fear (a dangerous animal, never hurt), desire (a reward), ego (spot the hidden thing), curiosity.
+- Each episode needs its own plot. YouTube refuses ad money for channels that look mass-produced from one template, so vary angle, set and twist.
+
+## Characters
+- **Biscuit:** fluffy golden retriever puppy, red collar. Well-meaning, causes accidents, fixes them in clever ways.
+- **Grandma:** gray bun, purple cardigan, round glasses. Biscuit's owner.
+- Add new recurring animals here (name, look, personality) the first time they appear, and reuse the exact same look every time.
+
+## Safety and originality
+- Clean: no swearing, gore, weapons, drugs, real people or brands. Animals are never hurt on screen. Nothing dangerous to copy (no real animal handling tips).
+- Original only: no characters, scripts, sounds or catchphrases from other creators, games or shows.
+- Read animals/episodes.json first. Never repeat a premise.
+
+## Look and sound
+- Reuse the studio engine: studio/world.js, studio/film.py and studio/build.sh work on any episode folder. Build animals as blocky characters the same way people are built.
+- Narrator: the same Kokoro engine, but a warmer, friendlier voice than the studio channel's (try af_heart or am_michael, normal speed). Pick one on the first episode, write it here, and keep it.
+- Big one-word yellow captions, because most people watch with the sound off.
+- Music drops out right before the payoff and the twist.
+
+## Making an episode
+1. `bash studio/setup.sh`
+2. First episode: copy studio/episodes/006-what-if-sun-vanished to animals/episodes/001-short-name and rebuild the sets and characters. Later: copy the newest animal episode.
+3. Same steps as studio/GUIDE.md, "Making an episode", steps 3 to 7, using `bash studio/build.sh animals/episodes/NNN-short-name ...`.
+4. Check it is 25 to 30 seconds (never over 60) with sound.
+5. `bash animals/publish.sh <files>` puts videos on the "media-animals" branch (not "media", so the studio channel's ready files are safe).
+6. Add the episode to animals/episodes.json with "status": "ready", its file, title, description and tags, and push to main.
+
+## Title, description, tags
+- Title under 60 characters that repeats the hook, one emoji, then #shorts.
+- Description: one line plus the comment question, then 3 to 5 hashtags (#shorts #dog #animals #funny #animation).
+
+## Daily plan
+- Target 2 Shorts a day. Windsor's free plan allows 1 YouTube upload a day; it may be shared with the studio channel, so check before counting on it. The second one can be scheduled in YouTube Studio by the owner.
+- Every Sunday: compare the week's views and average view time by angle, keep the 2 best, drop the weakest.

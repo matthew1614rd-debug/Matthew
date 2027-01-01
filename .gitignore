@@ -9,3 +9,6 @@ l.txt
 __pycache__
 studio/episodes/*/world.js
 studio/episodes/*/index.html
+animals/episodes/*/world.js
+animals/episodes/*/index.html
+animals/episodes/*/node_modules
