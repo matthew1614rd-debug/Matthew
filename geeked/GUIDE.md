@@ -9,7 +9,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 ## Format
 3D cartoon comedy Shorts in the trending "You're geeked and..." style. 1080x1920, 30 fps, **25 to 35 seconds**.
 - The narrator talks to the viewer as "you". The viewer is the geeked guy, who sees an everyday moment through a slow, dreamy, overthinking haze.
-- Line 1 is the hook and matches the title: "You're geeked asf, and [everyday situation]." The situation is on screen in the first frame. (voice.py speaks "asf" as "as eff"; the caption shows "asf".)
+- Line 1 is the hook and matches the title: "You're geeked as fuck, and [everyday situation]." The situation is on screen in the first frame. The voice says it in full; the caption shows "f*ck" (owner's call, Jan 1, 2027).
 - Audience: 16 and over (owner's call, Jan 1, 2027). Uploads are never "made for kids".
 - Middle: he takes the moment way too seriously, one small beat every 2 to 3 seconds.
 - Reveal: reality cuts in (usually Mom, or a stranger) and shows what is really going on.
@@ -22,13 +22,13 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 - Reuse these exact looks. Add new recurring people here the first time they appear.
 
 ## Voices (Kokoro)
-- Narrator: **am_puck, speed 0.86, then stretched 7% (STRETCH=1.07) with longer pauses**, so it sounds slow, drowsy and high. Keep it on every episode. Never copy another creator's voice.
+- Narrator: **am_onyx, speed 1.0, then stretched 15% (STRETCH=1.15) with longer pauses**, so it sounds very deep, slow and high. Keep it on every episode. Never copy another creator's voice.
 - Mom: af_bella 1.08. Friend: am_liam 1.1.
 
 ## Content rules
 - The owner chose the high, spaced-out angle and knows YouTube may limit ads on these videos (Jan 1, 2027).
 - Comedy about the absurd situation and how he sees it. Never show or explain how to use anything: no real drug details, amounts, brands or where to get them.
-- No swearing beyond the "asf" in the hook.
+- No swearing beyond the "as fuck" in the hook.
 - Music: every episode is filmed twice. NNN-name has the original synth track from audio.py. NNN-name-nomusic has voice and effects only, so the owner can add a song (for example "Voyage Voyage") from the YouTube app's sound picker when posting, if the app offers it. Never put a real song into the video file ourselves.
 - Original only: no characters, scripts, sounds or catchphrases from other creators. A trending premise is fine, but give it our own beats and twist.
 
@@ -54,5 +54,5 @@ Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filmi
 6. Add it to geeked/episodes.json with "status": "ready", file link, title, description and tags.
 
 ## Title, description, tags
-- Title: "You're geeked asf and [situation]", one emoji, #shorts. Under 60 characters.
+- Title: "You're geeked asf and [situation]" (the title keeps "asf"), one emoji, #shorts. Under 60 characters.
 - Description: one line plus the comment question, then #shorts #geeked #animation #funny and one topic tag.
