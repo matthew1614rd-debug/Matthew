@@ -67,11 +67,11 @@ const SH=[
 // 2: suddenly looks up: "WAIT. WE GOT CHEESE."
 [s0(2)-.1,(t,u)=>{K('night');on('home');const k=out(cl(u/.18));guy(0,0,1.2,PI,talking(t,2)?'yell':'wide',{nb:1,hx:-.32*k});C(0,3.05-.2*k,-1.6+.5*k,0,3.15,1.2,32,0,.04*exp(-u*4))}],
 // SCENE 2. 3: slowly walks into the kitchen: "This shit about to change my life."
-[s0(3)-.1,(t,u)=>{K('kit');on('kit');fridge(0);const d=dur(3)+1.6,x=lerp(-4.8,FXp-.2,ease(cl(u/d)));guy(x,0,1.6,PI/2+.35,guyT(t,3),{});walk(me,u*4.6,.35);C(x+1.6,3.3,-2.4,x+.2,2.9,1.6,40)}],
+[s0(3)-.1,(t,u)=>{K('kit');on('kit');fridge(0);const d=dur(3)+1.6,x=lerp(-4.8,FXp-.2,ease(cl(u/d)));guy(x,0,1.6,PI/2+.35,guyT(t,3),{});walk(me,u*4.6,.35);C(x+2.4,3.7,-4.6,x+.1,2.5,1.6,42)}],
 // 4: the fridge opens, light pours out (heavenly sting)
 [e0(3)+.3,(t,u)=>{K('kit');on('kit');const k=ease(cl(u/.5));fridge(k);guy(FXp-.2,0,1.55,0,'wide',{nb:1,lean:-.08*k});C(FXp-.6,2.9,-4.2+.6*u,FXp,2.8,2.4,44)}],
 // 5: "OH MY FUCKING GOD."  face lit by the fridge
-[s0(4)-.05,(t,u)=>{K('kit');on('kit');fridge(1);guy(FXp-.2,0,1.55,0,talking(t,4)?'yell':'wide',{nb:1,la:-.5,ra:-.5});C(FXp-.2,3.05,3.0,FXp-.2,3.05,1.55,34,0,.03)}],
+[s0(4)-.05,(t,u)=>{K('kit');on('kit');fridge(1);guy(FXp-.2,0,1.55,0,talking(t,4)?'yell':'wide',{nb:1,la:-.5,ra:-.5});C(FXp-1.7,3.15,2.75,FXp-.2,3.05,2.05,38,0,.03)}],
 // 6: "THE GOLDEN TREASURE."  slow push in on the cheese
 [s0(5)-.1,(t,u)=>{K('kit');on('kit');fridge(1);sparkles(FXp,3.6,FZ-.5,u,10,1.0);C(FXp+.1,3.15,FZ-3.2+1.4*ease(cl(u/(dur(5)+1))),FXp,3.08,FZ-.2,32)}],
 // SCENE 3. 7: the kitchen melts into the cheese dimension (flash), huge wide crane
@@ -81,7 +81,7 @@ const SH=[
 // 9: looks up at the giant floating cheese: "YOU BEAUTIFUL SON OF A BITCH."
 [s0(8)-.1,(t,u)=>{K('cheese');on('cheese');dimension(t);const d=dur(8);if(u<d*.45){guy(0,0,0,0,'daze',{hx:-.5});C(-1.2,2.2,-3.2,0,7.5,12,46)}else{guy(0,0,0,PI,guyT(t,8,'happy'),{hx:-.35,ra:-1.6});sparkles(0,3.4,-.6,u,8,.7);C(.3,2.8,-2.3,0,3.25,0,30)}}],
 // 10: a voice: "Take the cheese."  the cheese glows with every word
-[s0(9)-.15,(t,u)=>{K('cheese');on('cheese');dimension(t);bigGlow.intensity=4+40*amp(t);BIG.scale.setScalar(1+.06*amp(t));C(0,6.5,6.5-1.2*u,0,7.8,12,34)}],
+[s0(9)-.15,(t,u)=>{K('cheese');on('cheese');dimension(t);bigGlow.intensity=4+40*amp(t);BIG.scale.setScalar(1+.06*amp(t));C(0,6.2,3.6-.9*u,0,7.8,12,42)}],
 // 11: "WHO THE FUCK IS TALKING?"  looks around, camera shakes
 [s0(10)-.1,(t,u)=>{K('cheese');on('cheese');dimension(t);guy(0,0,0,PI,talking(t,10)?'yell':'wide',{nb:1,hy:.7*sin(u*9),la:-.4,ra:-.4});C(0,3.2,-2.7,0,3.1,0,34,0,.05)}],
 // SCENE 4. 12: hard cut. Normal kitchen, mom behind him: "What are you doing?"
