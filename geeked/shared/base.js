@@ -55,8 +55,8 @@ export function makeGuy(){const g=person({skin:SKIN2,top:'#f07a24',leg:'#2d3a5a'
  const F={lids:[],irises:[],brows:[]};
  for(const sx of[-1,1]){const x=.3*sx,y=.62,z=sz(x,y)-.06;const E=G();E.position.set(x,y,z);h.add(E);
   E.add(sph(.22,'#f2aaa4',0,0,0,{roughness:.35}));                          // bloodshot pink-red eyeball
-  const ir=G();const i1=sph(.1,'#3a1c12',0,0,.175),i2=sph(.055,'#120806',0,0,.2),i3=sph(.018,'#ffffff',.028,.03,.214);i1.scale.z=i2.scale.z=.35;ir.add(i1,i2,i3);E.add(ir);F.irises.push(ir);
-  const lid=new T.Mesh(new T.SphereGeometry(.236,24,14,0,PI*2,0,PI/2),mat(SKIN2,{roughness:.55}));lid.castShadow=true;E.add(lid);F.lids.push(lid);
+  const ir=G();const i1=sph(.1,'#3a1c12',0,0,.2),i2=sph(.055,'#120806',0,0,.222),i3=sph(.018,'#ffffff',.028,.03,.228);i1.scale.z=i2.scale.z=.35;ir.add(i1,i2,i3);E.add(ir);F.irises.push(ir);
+  const lid=new T.Mesh(new T.SphereGeometry(.252,24,14,0,PI*2,0,PI/2),mat(SKIN2,{roughness:.55}));lid.castShadow=true;E.add(lid);F.lids.push(lid);
   const rim=new T.Mesh(new T.TorusGeometry(.205,.017,8,24,PI*.62),mat('#d9525a'));rim.rotation.z=PI+PI*.19;rim.position.set(0,-.02,.12);E.add(rim);   // red lower lid
   const br=box(.3,.075,.1,DR2,x+.02*sx,.9,sz(x,.9)+.05,.035);br.rotation.set(-.45,0,-.12*sx);h.add(br);F.brows.push(br)}
  h.add(sph(.105,'#f0b896',0,.42,sz(0,.42)-.02,sk));                          // round nose

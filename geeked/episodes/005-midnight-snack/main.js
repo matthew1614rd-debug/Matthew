@@ -71,7 +71,7 @@ const SH=[
 // 4: the fridge opens, light pours out (heavenly sting)
 [e0(3)+.3,(t,u)=>{K('kit');on('kit');const k=ease(cl(u/.5));fridge(k);guy(FXp-.2,0,1.55,0,'wide',{nb:1,lean:-.08*k});C(FXp-.6,2.9,-4.2+.6*u,FXp,2.8,2.4,44)}],
 // 5: "OH MY FUCKING GOD."  face lit by the fridge
-[s0(4)-.05,(t,u)=>{K('kit');on('kit');fridge(1);guy(FXp-.2,0,1.55,0,talking(t,4)?'yell':'wide',{nb:1,la:-.5,ra:-.5});C(FXp-1.1,3.1,3.05,FXp-.2,3.05,2.0,40,0,.03)}],
+[s0(4)-.05,(t,u)=>{K('kit');on('kit');fridge(1);guy(FXp-.2,0,1.55,0,talking(t,4)?'yell':'wide',{nb:1,la:-.5,ra:-.5});C(FXp-.55,3.3,FZ+.4,FXp-.2,3.05,2.2,40,0,.02)}],
 // 6: "THE GOLDEN TREASURE."  slow push in on the cheese
 [s0(5)-.1,(t,u)=>{K('kit');on('kit');fridge(1);sparkles(FXp,3.6,FZ-.5,u,10,1.0);C(FXp+.1,3.15,FZ-3.2+1.4*ease(cl(u/(dur(5)+1))),FXp,3.08,FZ-.2,32)}],
 // SCENE 3. 7: the kitchen melts into the cheese dimension (flash), huge wide crane
