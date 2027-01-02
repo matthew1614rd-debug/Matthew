@@ -68,3 +68,10 @@ Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filmi
 - **A new visual gag every 2 to 3 seconds** (one shot per line, split long lines). No long introductions: straight into the situation.
 - The owner may send his own scripts. Use them as written; only change what the rules here require (for example a college or office setting instead of a school, so the character never reads as under 18).
 - Shared code: copy geeked/shared/base.js, voicekit.py and sfx.py into each new episode folder (the film server only serves the episode folder). 002-grandma-race is the model for new episodes.
+
+## Narrator voice spec (owner, Jan 2, 2027; this wins over older voice lines)
+- An original voice: young, male-sounding, casual American accent, slightly raspy and laid-back, naturally fast conversational speech, a little slurred and relaxed.
+- Random changes in pitch and emphasis; deadpan with bursts of excitement; natural pauses and breaths. Sounds like telling a friend the most ridiculous story ever.
+- Not a professional narrator, not a deep trailer voice, not robotic, not an exaggerated cartoon voice. The same voice for the whole video.
+- Use the owner's reference video only as a guide to delivery. Never clone or impersonate that creator's voice.
+- Current build (geeked/shared/voicekit.py): 75% am_puck + 25% am_michael, speed 1.12, faster and higher on shouted lines, slower and lower on short deadpan lines, small random pitch and pace changes, a breath every few lines, light grit. The voice engine has limits: if the owner wants more realism, the best option is him recording the narration himself.
