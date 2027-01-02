@@ -78,9 +78,9 @@ Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filmi
 
 ## Series format v2 (owner, Jan 2, 2027: this wins over every older line above)
 The owner said the grandma episode "doesnt actually feel like hes geeked" and sent "The Midnight Snack Incident" (episode 005) as the new model.
-- Signature intro, IDENTICAL in every episode: line 0 is always ('intro',N,.95,"YOU'RE GEEKED AS FUCK.",.55) and shot 0 is always [0,(t,u)=>{intro(t,u)}] from shared/base.js (extreme close-up on a dark purple backdrop, slow zoom into his eyes, he stares into the camera). Never change, shorten or skip it.
+- Signature intro, IDENTICAL in every episode: line 0 is always ('intro',N,.95,"YOU'RE GEEKED AS FUCK.",.9) and shot 0 is always [0,(t,u)=>{intro(t,u)}] from shared/base.js (extreme close-up on a dark purple backdrop, slow zoom into his eyes, he stares into the camera). Never change, shorten or skip it.
 - He is the one talking: first person, his own lines, not a narrator describing him. Other characters (mom, a voice) speak their own lines.
-- Geeked delivery: low energy, slow, drawn-out, spaced out, comically confused, random bursts of excitement on all-caps lines. record(L, narr_speed=.9); deadpan lines .78 to .85; long pauses (gap .5 to 1.4) where the script has a beat.
+- Geeked delivery: low energy, slow, drawn-out, spaced out, comically confused, random bursts of excitement on all-caps lines. record(L, narr_speed=.84); deadpan lines .74 to .8; long pauses (gap .7 to 2.7) where the script has a beat.
 - Story shape: an everyday urge, a big absurd imagination sequence that looks completely different from the real place (same character), then a hard cut back to reality where someone catches him, and a deadpan last line with a slow zoom into his face, then cut to black. About 45 to 60 seconds.
 - Use the owner's script lines exactly as written. Never improvise lines that change the jokes.
 - No CTA box at the end, no extra text tags. Keep the yellow word captions (exact words, censored on screen only).

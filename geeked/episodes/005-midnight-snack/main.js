@@ -1,9 +1,9 @@
-import {T,box,cyl,sph,G,sign,person,HAIR,face,mat,ease,out,lerp,back,cl,sin,cos,PI,max,min,abs,exp,S,ST,set,on,now,talking,s0,e0,dur,bl,me,face2,pose,walk,guy,faceOf,at,C,stars,sparkles,dust,room,couch,captions,ov,HIDE,run,intro,hemi,sun,amp,D} from './base.js';
+import {L,T,box,cyl,sph,G,sign,person,HAIR,face,mat,ease,out,lerp,back,cl,sin,cos,PI,max,min,abs,exp,S,ST,set,on,now,talking,s0,e0,dur,bl,me,face2,pose,walk,guy,faceOf,at,C,stars,sparkles,dust,room,couch,captions,ov,HIDE,run,intro,hemi,sun,amp,D} from './base.js';
 
 // ---------- props
 const bagMat=()=>{const g=G();g.add(box(.62,.82,.16,'#ffcf2e',0,0,0,.05));const l=sign(.5,.34,'#ffcf2e',['SHREDDED','CHEESE'],'#b5361d',.62);l.position.set(0,.05,.085);g.add(l);g.add(box(.64,.1,.18,'#e6a51a',0,.42,0,.03));return g};
 const held=bagMat();held.scale.setScalar(.75);held.position.set(0,-1.2,.22);me.ra.add(held);
-const guyT=(t,i,e='daze',big='yell')=>talking(t,i)?(amp(t)>.42?big:'talk'):e;   // mouth moves with his voice
+const guyT=(t,i,e='daze',big=L[i].text===L[i].text.toUpperCase()?'yell':'talk')=>talking(t,i)?(amp(t)>.42?big:'talk'):e;   // mouth moves with his voice
 
 // ---------- his room at night (scene 1 after the intro)
 const home=room('home','#3b3358','#332c4e','#5a3f33');couch(home,0,3.9,'#4a4f8a','#3e4378');
@@ -29,7 +29,7 @@ const doorP=G();doorP.position.set(FXp+1.1,0,FZ-.82);kit.add(doorP);const door=b
 const fLight=new T.PointLight('#fff1c2',0,16,1.4);fLight.position.set(FXp,2.6,FZ-1.2);kit.add(fLight);
 const rayTex=(()=>{const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'rgba(255,240,190,0)');g.addColorStop(1,'rgba(255,240,190,1)');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new T.CanvasTexture(c);return t})();
 const rays=[];for(let i=0;i<5;i++){const m=new T.Mesh(new T.ConeGeometry(.9+i*.3,5,24,1,true),new T.MeshBasicMaterial({map:rayTex,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,fog:false}));m.rotation.x=PI/2;m.position.set(FXp+(i-2)*.25,2.6+(i%2)*.4,FZ-2.7);kit.add(m);rays.push(m)}
-function fridge(open,glow=open){doorP.rotation.y=-1.85*open;fLight.intensity=22*glow;inside.material.emissiveIntensity=.2+1.3*glow;rays.forEach((r,i)=>r.material.opacity=.13*glow*(1+.25*sin(now()*3+i)))}
+function fridge(open,glow=open){doorP.rotation.y=-1.85*open;fLight.intensity=6*glow;inside.material.emissiveIntensity=.15+.75*glow;rays.forEach((r,i)=>r.material.opacity=.05*glow*(1+.25*sin(now()*3+i)))}
 
 // ---------- mom
 const mom=person({skin:'#93603f',top:'#e07aa8',leg:'#e07aa8',shoe:'#f7d4e4',hair:(h)=>{HAIR.bun('#221410')(h);for(const x of[-.35,0,.35])h.add(cyl(.11,.11,.3,'#8fd3ff',x,1.32,.2))}});S.add(mom);HIDE.push(mom);
@@ -67,13 +67,13 @@ const SH=[
 // 2: suddenly looks up: "WAIT. WE GOT CHEESE."
 [s0(2)-.1,(t,u)=>{K('night');on('home');const k=out(cl(u/.18));guy(0,0,1.2,PI,talking(t,2)?'yell':'wide',{nb:1,hx:-.32*k});C(0,3.05-.2*k,-1.6+.5*k,0,3.15,1.2,32,0,.04*exp(-u*4))}],
 // SCENE 2. 3: slowly walks into the kitchen: "This shit about to change my life."
-[s0(3)-.1,(t,u)=>{K('kit');on('kit');fridge(0);const d=dur(3)+1.0,x=lerp(-5.2,FXp-.2,ease(cl(u/d)));guy(x,0,1.6,PI/2+.25,guyT(t,3),{});walk(me,u*5.2,.35);C(x-3.5,3.4,-3.6,x+.5,2.9,1.8,38)}],
+[s0(3)-.1,(t,u)=>{K('kit');on('kit');fridge(0);const d=dur(3)+1.6,x=lerp(-4.8,FXp-.2,ease(cl(u/d)));guy(x,0,1.6,PI/2+.35,guyT(t,3),{});walk(me,u*4.6,.35);C(x+1.6,3.3,-2.4,x+.2,2.9,1.6,40)}],
 // 4: the fridge opens, light pours out (heavenly sting)
 [e0(3)+.3,(t,u)=>{K('kit');on('kit');const k=ease(cl(u/.5));fridge(k);guy(FXp-.2,0,1.55,0,'wide',{nb:1,lean:-.08*k});C(FXp-.6,2.9,-4.2+.6*u,FXp,2.8,2.4,44)}],
 // 5: "OH MY FUCKING GOD."  face lit by the fridge
 [s0(4)-.05,(t,u)=>{K('kit');on('kit');fridge(1);guy(FXp-.2,0,1.55,0,talking(t,4)?'yell':'wide',{nb:1,la:-.5,ra:-.5});C(FXp-.2,3.05,3.0,FXp-.2,3.05,1.55,34,0,.03)}],
 // 6: "THE GOLDEN TREASURE."  slow push in on the cheese
-[s0(5)-.1,(t,u)=>{K('kit');on('kit');fridge(1);sparkles(FXp,3.1,FZ-.4,u,16,.8);C(FXp+.1,3.15,FZ-3.2+1.4*ease(cl(u/(dur(5)+1))),FXp,3.08,FZ-.2,32)}],
+[s0(5)-.1,(t,u)=>{K('kit');on('kit');fridge(1);sparkles(FXp,3.6,FZ-.5,u,10,1.0);C(FXp+.1,3.15,FZ-3.2+1.4*ease(cl(u/(dur(5)+1))),FXp,3.08,FZ-.2,32)}],
 // SCENE 3. 7: the kitchen melts into the cheese dimension (flash), huge wide crane
 [e0(5)+.35,(t,u)=>{K('cheese');on('cheese');dimension(t);guy(0,0,0,PI,'wide',{nb:1,la:-2.6,ra:-2.6});const k=ease(cl(u/2.4));C(lerp(2,6,k),lerp(2.5,9,k),lerp(-5,-16,k),0,lerp(3,6,k),6,lerp(40,52,k));if(u<.55)ov.push({k:'flash',a:1-u/.55})}],
 // 8: "I'M IN THE CHEESE DIMENSION."  close, arms up
@@ -93,7 +93,7 @@ const SH=[
 // 15: "Mind your business."
 [s0(14)-.1,(t,u)=>{K('kit');on('kit');fridge(1,.35);held.visible=true;guy(FXp-.2,0,1.2,PI,guyT(t,14),{ra:-1.25,hy:.2});C(FXp-.2,3.05,-.95,FXp-.2,3.02,1.2,30)}],
 // 16: camera zooms into his face: "Time is a social construct."  then cut to black
-[s0(15)-.2,(t,u)=>{K('kit');on('kit');fridge(1,.35);held.visible=true;const k=ease(cl(u/(dur(15)+.4)));guy(FXp-.2,0,1.2,PI,guyT(t,15),{nb:1,ra:-1.25});C(FXp-.2,3.04,lerp(-1.4,.2,k),FXp-.2,3.04,1.2,lerp(30,22,k))}],
+[s0(15)-.2,(t,u)=>{K('kit');on('kit');fridge(1,.35);held.visible=true;const k=ease(cl(u/(dur(15)+.4)));guy(FXp-.2,0,1.2,PI,guyT(t,15),{nb:1,ra:-1.25});C(FXp-.2,3.04,lerp(-1.6,-.55,k),FXp-.2,3.04,1.2,lerp(34,30,k))}],
 ];
 captions({white:[9,11,13]});
 run(SH,{lightOf:()=>LK=='intro'?'intro':LK=='cheese'?dimLight:nightIn,blackAt:e0(15)+.45});
