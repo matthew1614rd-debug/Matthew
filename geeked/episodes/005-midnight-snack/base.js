@@ -54,11 +54,11 @@ export function makeGuy(){const g=person({skin:SKIN2,top:'#f07a24',leg:'#2d3a5a'
  g.b.add(box(.7,.12,.5,'#e06a18',0,2.42,0,.05));                             // shirt collar under the chin
  const F={lids:[],irises:[],brows:[]};
  for(const sx of[-1,1]){const x=.3*sx,y=.62,z=sz(x,y)-.06;const E=G();E.position.set(x,y,z);h.add(E);
-  E.add(sph(.22,'#f7d0c8',0,0,0,{roughness:.35}));                          // pinkish eyeball
-  const ir=G();ir.add(sph(.115,'#c9433f',0,0,.14),sph(.07,'#1c0f0c',0,0,.19),sph(.025,'#ffffff',.03,.035,.21));E.add(ir);F.irises.push(ir);
-  const lid=new T.Mesh(new T.SphereGeometry(.232,24,14,0,PI*2,0,PI/2),mat(SKIN2,{roughness:.55,side:T.DoubleSide}));lid.castShadow=true;E.add(lid);F.lids.push(lid);
-  const rim=new T.Mesh(new T.TorusGeometry(.2,.028,8,24,PI*.9),mat('#d9525a'));rim.rotation.z=PI+PI*.05;rim.position.set(0,-.02,.12);E.add(rim);   // red lower lid
-  const br=box(.3,.075,.1,DR2,x+.02*sx,.9,sz(x,.9)+.02,.035);br.rotation.set(-.45,0,-.12*sx);h.add(br);F.brows.push(br)}
+  E.add(sph(.22,'#f2aaa4',0,0,0,{roughness:.35}));                          // bloodshot pink-red eyeball
+  const ir=G();const i1=sph(.1,'#3a1c12',0,0,.175),i2=sph(.055,'#120806',0,0,.2),i3=sph(.018,'#ffffff',.028,.03,.214);i1.scale.z=i2.scale.z=.35;ir.add(i1,i2,i3);E.add(ir);F.irises.push(ir);
+  const lid=new T.Mesh(new T.SphereGeometry(.236,24,14,0,PI*2,0,PI/2),mat(SKIN2,{roughness:.55}));lid.castShadow=true;E.add(lid);F.lids.push(lid);
+  const rim=new T.Mesh(new T.TorusGeometry(.205,.017,8,24,PI*.62),mat('#d9525a'));rim.rotation.z=PI+PI*.19;rim.position.set(0,-.02,.12);E.add(rim);   // red lower lid
+  const br=box(.3,.075,.1,DR2,x+.02*sx,.9,sz(x,.9)+.05,.035);br.rotation.set(-.45,0,-.12*sx);h.add(br);F.brows.push(br)}
  h.add(sph(.105,'#f0b896',0,.42,sz(0,.42)-.02,sk));                          // round nose
  for(const sx of[-1,1]){const c=sph(.13,'#f49aa6',.44*sx,.36,sz(.44*sx,.36)-.03,{roughness:.7});c.scale.set(1,.62,.22);c.lookAt(h.localToWorld?new T.Vector3(.44*sx*3,cy+(.36-cy)*3,cz+(sz(.44*sx,.36)-cz)*3):0);h.add(c)}
  const smile=new T.Mesh(new T.TorusGeometry(.15,.026,8,20,PI*.62),mat('#5a3322'));smile.rotation.z=PI+PI*.2;smile.position.set(.03,.27,sz(0,.24)+.0);h.add(smile);F.smile=smile;
@@ -66,10 +66,10 @@ export function makeGuy(){const g=person({skin:SKIN2,top:'#f07a24',leg:'#2d3a5a'
  // short messy dreads: a cap plus strands, short fringe in front, longer at the sides and back
  h.add(new T.Mesh(new T.SphereGeometry(r+.045,32,14,0,PI*2,0,.86),mat(DR2,{roughness:.8})));h.children.at(-1).position.set(cx,cy,cz);
  const up=new T.Vector3(0,-1,0);
- for(const[th,n,len0] of[[.84,26,.32],[.56,18,.42],[.3,10,.46]])for(let i=0;i<n;i++){const ph=i*PI*2/n+th*1.7,front=Math.cos(ph),L=front>.55?.11+.03*((i*7)%3):len0+.08*((i*5)%3)+(front<-.3?.12:0);
-  const nx=Math.sin(th)*Math.sin(ph),ny=Math.cos(th),nz=Math.sin(th)*Math.cos(ph);const d=cyl(.082,.07,L,DR2,0,0,0,{roughness:.8});
-  const dir=new T.Vector3(nx*.55,-1,nz*.55).normalize();d.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.clone().negate());
-  d.position.set(cx+nx*(r+.03)+dir.x*L/2,cy+ny*(r+.03)+dir.y*L/2,cz+nz*(r+.03)+dir.z*L/2);h.add(d)}
+ for(const[th,n,len0] of[[.86,30,.5],[.6,22,.55],[.34,12,.5],[.12,5,.45]])for(let i=0;i<n;i++){const ph=i*PI*2/n+th*1.7,front=Math.cos(ph),L=front>.55?(th>.7?.15:.3)+.04*((i*7)%3):len0+.1*((i*5)%3)+(front<-.3?.18:0);
+  const nx=Math.sin(th)*Math.sin(ph),ny=Math.cos(th),nz=Math.sin(th)*Math.cos(ph);const d=cyl(.095,.08,L,DR2,0,0,0,{roughness:.8});
+  const dir=new T.Vector3(nx*(th<.7?1.3:.55)+.12*Math.sin(i*2.1),-1,nz*(th<.7?1.3:.55)).normalize();d.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.clone().negate());
+  d.position.set(cx+nx*(r+.03)+dir.x*L/2,cy+ny*(r+.03)+dir.y*L/2,cz+nz*(r+.03)+dir.z*L/2);h.add(d,sph(.078,DR2,cx+nx*(r+.03)+dir.x*L,cy+ny*(r+.03)+dir.y*L,cz+nz*(r+.03)+dir.z*L,{roughness:.8}))}
  g.F=F;return g}
 // expressions for the v2 head: daze talk yell wide happy side side2 down (b=1 blinks)
 export function setFace(p,e,b=0){const F=p.F;if(!F)return;const lid={daze:-.08,talk:-.08,side:-.08,side2:-.08,down:.08,wide:-.95,yell:-.75,happy:.3}[e]??-.08;
