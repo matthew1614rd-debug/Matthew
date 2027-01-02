@@ -43,14 +43,46 @@ function dreads(h,b){h.add(box(1.34,.34,1.24,DR,0,1.08,-.02,.15));
  const up=new T.Vector3(0,1,0);for(let i=0;i<12;i++){const a=i*PI/6+.2,th=1.05+.15*(i%3),dx=cos(a),dz=sin(a);if(dz>.55)continue;const d=cyl(.09,.08,.78,DR,dx*.38,1.24,dz*.36);d.quaternion.setFromUnitVectors(up,new T.Vector3(dx*sin(th),cos(th),dz*sin(th)).normalize());h.add(d)}
  for(const x of[-.42,.44]){const d=cyl(.085,.075,.38,DR,x,1.0,.6);d.rotation.set(.3,0,x*.9);h.add(d)}
  b.add(box(1.12,.36,.5,'#d8651a',0,2.42,-.44,.14));for(const x of[-.2,.2])b.add(box(.06,.5,.04,'#ffffff',x,1.95,.4,.02))}
-export function makeGuy(){const g=person({skin:SKIN,top:'#f07a24',leg:'#2d3a5a',shoe:'#f2f2f2',hair:dreads});g.shoes=[g.ll.children[1],g.rl.children[1]];return g}
+// ---- THE GEEKED GUY v2 = the owner's own design (geeked/reference/character.png, Jan 2 2027). Never redesign him.
+// Round clay-like head, light skin, short messy dark-brown dreads with a fringe, thick short brows, big heavy-lidded red eyes,
+// round button nose, pink cheeks, lazy half smile, orange shirt.
+export const SKIN2='#efc6a6',DR2='#3b2416';
+export function makeGuy(){const g=person({skin:SKIN2,top:'#f07a24',leg:'#2d3a5a',shoe:'#f2f2f2'});g.shoes=[g.ll.children[1],g.rl.children[1]];
+ const h=g.head;h.children[0].visible=false;g.f.visible=false;               // drop the default box head and flat face
+ const cx=0,cy=.45,cz=-.2,r=.82,sz=(x,y)=>cz+Math.sqrt(max(0,r*r-x*x-(y-cy)**2));
+ const sk={roughness:.55};h.add(sph(r,SKIN2,cx,cy,cz,sk));
+ g.b.add(box(.7,.12,.5,'#e06a18',0,2.42,0,.05));                             // shirt collar under the chin
+ const F={lids:[],irises:[],brows:[]};
+ for(const sx of[-1,1]){const x=.3*sx,y=.62,z=sz(x,y)-.06;const E=G();E.position.set(x,y,z);h.add(E);
+  E.add(sph(.22,'#f7d0c8',0,0,0,{roughness:.35}));                          // pinkish eyeball
+  const ir=G();ir.add(sph(.115,'#c9433f',0,0,.14),sph(.07,'#1c0f0c',0,0,.19),sph(.025,'#ffffff',.03,.035,.21));E.add(ir);F.irises.push(ir);
+  const lid=new T.Mesh(new T.SphereGeometry(.232,24,14,0,PI*2,0,PI/2),mat(SKIN2,{roughness:.55,side:T.DoubleSide}));lid.castShadow=true;E.add(lid);F.lids.push(lid);
+  const rim=new T.Mesh(new T.TorusGeometry(.2,.028,8,24,PI*.9),mat('#d9525a'));rim.rotation.z=PI+PI*.05;rim.position.set(0,-.02,.12);E.add(rim);   // red lower lid
+  const br=box(.3,.075,.1,DR2,x+.02*sx,.9,sz(x,.9)+.02,.035);br.rotation.set(-.45,0,-.12*sx);h.add(br);F.brows.push(br)}
+ h.add(sph(.105,'#f0b896',0,.42,sz(0,.42)-.02,sk));                          // round nose
+ for(const sx of[-1,1]){const c=sph(.13,'#f49aa6',.44*sx,.36,sz(.44*sx,.36)-.03,{roughness:.7});c.scale.set(1,.62,.22);c.lookAt(h.localToWorld?new T.Vector3(.44*sx*3,cy+(.36-cy)*3,cz+(sz(.44*sx,.36)-cz)*3):0);h.add(c)}
+ const smile=new T.Mesh(new T.TorusGeometry(.15,.026,8,20,PI*.62),mat('#5a3322'));smile.rotation.z=PI+PI*.2;smile.position.set(.03,.27,sz(0,.24)+.0);h.add(smile);F.smile=smile;
+ const mo=G();mo.position.set(0,.2,sz(0,.2)-.04);const mi=sph(.16,'#4a1620',0,0,0);mi.scale.set(1,1,.35);const tg=sph(.1,'#e0707c',0,-.07,.03);tg.scale.set(1,.5,.35);mo.add(mi,tg);h.add(mo);F.mouth=mo;
+ // short messy dreads: a cap plus strands, short fringe in front, longer at the sides and back
+ h.add(new T.Mesh(new T.SphereGeometry(r+.045,32,14,0,PI*2,0,.86),mat(DR2,{roughness:.8})));h.children.at(-1).position.set(cx,cy,cz);
+ const up=new T.Vector3(0,-1,0);
+ for(const[th,n,len0] of[[.84,26,.32],[.56,18,.42],[.3,10,.46]])for(let i=0;i<n;i++){const ph=i*PI*2/n+th*1.7,front=Math.cos(ph),L=front>.55?.11+.03*((i*7)%3):len0+.08*((i*5)%3)+(front<-.3?.12:0);
+  const nx=Math.sin(th)*Math.sin(ph),ny=Math.cos(th),nz=Math.sin(th)*Math.cos(ph);const d=cyl(.082,.07,L,DR2,0,0,0,{roughness:.8});
+  const dir=new T.Vector3(nx*.55,-1,nz*.55).normalize();d.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.clone().negate());
+  d.position.set(cx+nx*(r+.03)+dir.x*L/2,cy+ny*(r+.03)+dir.y*L/2,cz+nz*(r+.03)+dir.z*L/2);h.add(d)}
+ g.F=F;return g}
+// expressions for the v2 head: daze talk yell wide happy side side2 down (b=1 blinks)
+export function setFace(p,e,b=0){const F=p.F;if(!F)return;const lid={daze:-.08,talk:-.08,side:-.08,side2:-.08,down:.08,wide:-.95,yell:-.75,happy:.3}[e]??-.08;
+ F.lids.forEach(l=>l.rotation.x=b?.55:lid);const ix=e=='side'?.045:e=='side2'?-.045:0,iy=e=='down'?-.04:e=='wide'?.01:-.015;F.irises.forEach(i=>i.position.set(ix,iy,0));
+ F.brows.forEach(br=>br.position.y=.9+(e=='wide'||e=='yell'?.07:0));const op={talk:.5,yell:1,wide:.3,happy:.45}[e]||0;
+ F.mouth.visible=op>0;F.mouth.scale.set(e=='wide'?.55:1,max(.05,op),1);F.smile.visible=op==0}
 export const me=makeGuy();S.add(me);
 
 // people helpers (feet at y=0, face +z by default)
 export function pose(p,x,y,z,ry,o={}){p.visible=true;p.position.set(x,y,z);p.rotation.set(0,ry,0);const br=sin(T0*2.6)*.012;p.b.scale.set(1-br*.5,1+br,1);p.b.position.y=o.by||0;p.b.rotation.set(o.lean||0,0,o.roll||0);
  p.ll.rotation.set(o.ll??(o.sit?-1.5:0),0,o.llz||0);p.rl.rotation.set(o.rl??(o.sit?-1.5:0),0,o.rlz||0);p.la.rotation.set(o.la||0,0,-.07-(o.laz||0));p.ra.rotation.set(o.ra||0,0,.07+(o.raz||0));p.head.rotation.set(o.hx||0,o.hy||0,(o.hz||0)+sin(T0*1.7)*.02)}
 export function walk(p,w,k=.6){p.ll.rotation.x=sin(w)*k;p.rl.rotation.x=-sin(w)*k;p.la.rotation.x=-sin(w)*k*.8;p.ra.rotation.x=sin(w)*k*.8;p.b.position.y=abs(cos(w))*.07}
-export function guy(x,y,z,ry,e='daze',o={}){pose(me,x,y,z,ry,o);me.f.material=face2(e,o.nb?0:bl(1)?1:0);me.head.rotation.z+=.06*sin(T0*1.1);me.shoes.forEach(s=>s.visible=!o.socks)}
+export function guy(x,y,z,ry,e='daze',o={}){pose(me,x,y,z,ry,o);setFace(me,e,o.nb?0:bl(1)?1:0);me.head.rotation.z+=.06*sin(T0*1.1);me.shoes.forEach(s=>s.visible=!o.socks)}
 export function faceOf(p,e,k=0,o={}){p.f.material=face(e,o.nb?0:bl(k)?1:0)}
 export const at=(o,x,y,z,rx=0,ry=0,rz=0,s=1)=>{o.visible=true;o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.setScalar(s)};
 export function C(px,py,pz,tx,ty,tz,fov=40,roll=0,sh=0){cam.fov=fov*1.27;cam.position.set(px+sh*sin(T0*83),py+sh*cos(T0*71),pz);cam.up.set(sin(roll),cos(roll),0);cam.lookAt(tx+sh*.6*cos(T0*67),ty+sh*.6*sin(T0*79),tz);cam.updateProjectionMatrix()}
@@ -108,4 +140,4 @@ export function run(SH,o){window.DUR=D.dur;window.starts=SH.map(s=>s[0]);
 // he stares into the camera while he says "YOU'RE GEEKED AS FUCK." (always line 0). Use as shot 0: [0,(t,u)=>intro(t,u)]
 const IB=set('introBg');{const gl=document.createElement('canvas');gl.width=gl.height=256;const g=gl.getContext('2d');const rg=g.createRadialGradient(128,128,10,128,128,128);rg.addColorStop(0,'rgba(255,120,200,.55)');rg.addColorStop(.5,'rgba(140,70,255,.25)');rg.addColorStop(1,'rgba(20,10,40,0)');g.fillStyle=rg;g.fillRect(0,0,256,256);const t=new T.CanvasTexture(gl);t.colorSpace=T.SRGBColorSpace;
  IB.add(box(40,40,.2,'#1d1030',0,10,-6,0));const glow=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false}));glow.position.set(0,3.1,-5.8);IB.add(glow)}
-export function intro(t,u){on('introBg');const d=e0(0)+.35,k=ease(cl(u/d));guy(0,0,0,0,talking(t,0)?'talk':'daze',{nb:u<d*.85,hz:.03*sin(t*1.3)});C(0,3.05,lerp(2.6,1.45,k),0,3.05,.5,lerp(38,32,k))}
+export function intro(t,u){on('introBg');const d=e0(0)+.35,k=ease(cl(u/d));guy(0,0,0,0,talking(t,0)?'talk':'daze',{nb:u<d*.85,hz:.03*sin(t*1.3)});C(0,3.05,lerp(3.5,2.2,k),0,3.05,.5,lerp(38,32,k))}
