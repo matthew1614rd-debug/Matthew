@@ -84,6 +84,6 @@ The owner said the grandma episode "doesnt actually feel like hes geeked" and se
 - Story shape: an everyday urge, a big absurd imagination sequence that looks completely different from the real place (same character), then a hard cut back to reality where someone catches him, and a deadpan last line with a slow zoom into his face, then cut to black. About 45 to 60 seconds.
 - Use the owner's script lines exactly as written. Never improvise lines that change the jokes.
 - No CTA box at the end, no extra text tags. Keep the yellow word captions (exact words, censored on screen only).
-- Character: messy brown dreads, heavy half-closed red eyes, thick brows, small nose, spaced-out look, orange hoodie. Never redesign between shots.
+- Character = the owner's own design, geeked/reference/character.png (also /mnt/project-files/geeked/character-reference.png), built as makeGuy() in shared/base.js: round clay-like head with light skin, short messy dark-brown dreads with a short fringe, thick short brows, big heavy-lidded red eyes with red lower lids, round button nose, pink cheeks, lazy half smile, orange shirt. Expressions: daze talk yell wide happy side side2 down. Always use this character; never redesign him between shots or episodes.
 - Mouth moves with his voice (guyT in 005 main.js). It is mouth movement timed to the voice's loudness, not true lip sync.
 - Clean audio: no music, a short original sound sting is fine (choir in sfx.py), no clipping, every word clear.
