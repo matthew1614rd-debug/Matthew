@@ -71,5 +71,23 @@
   ],
   "premise": "Fire alarm in a college lecture hall: you stare at the ceiling, backpack on backwards, walk into a wall, forget your shoes (owner's script, professor instead of teacher)",
   "file": "https://raw.githubusercontent.com/matthew1614rd-debug/Matthew/media-geeked/004-fire-alarm.mp4"
+ },
+ {
+  "n": 5,
+  "slug": "005-midnight-snack",
+  "status": "ready",
+  "title": "You're geeked asf and you find the cheese 🧀 #shorts",
+  "description": "He just wanted a midnight snack. Then the cheese started talking. What's your go-to 2 AM snack? #shorts #animation #funny #cartoon",
+  "tags": [
+   "shorts",
+   "geeked",
+   "cooked",
+   "animation",
+   "funny",
+   "fire alarm",
+   "college"
+  ],
+  "premise": "The Midnight Snack Incident (owner's script): hungry, finds shredded cheese, cheese dimension, mom catches him",
+  "file": "/mnt/project-files/geeked/episode-5-midnight-snack-incident.mp4"
  }
 ]
