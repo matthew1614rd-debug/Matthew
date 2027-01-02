@@ -15,7 +15,7 @@ export const s0=i=>L[i].t0,e0=i=>L[i].t1,dur=i=>L[i].t1-L[i].t0;
 export const bl=(k=0)=>(T0+k)%3.3<.11;
 
 // ---- the geeked guy: dazed red-veined half-lid eyes, pink bags, messy dreads, orange hoodie
-export const SKIN='#8d5a3b',DR='#2b1a10';
+export const SKIN='#8d5a3b',DR='#4a2c17';
 const f2={};
 export function face2(e,b=0){const k=e+b;if(f2[k])return f2[k];const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.lineCap='round';x.lineJoin='round';const I='#1b1620';
  const Lx=165,Rx=347,Y=236;
@@ -30,6 +30,7 @@ export function face2(e,b=0){const k=e+b;if(f2[k])return f2[k];const c=document.
    x.strokeStyle=I;x.lineWidth=10;x.beginPath();x.ellipse(q,Y,58,50,0,0,7);x.stroke();
    if(open<1){const hw=58*Math.sqrt(max(0,1-((ly-Y)/50)**2));x.lineWidth=14;x.beginPath();x.moveTo(q-hw,ly);x.quadraticCurveTo(q,ly+7,q+hw,ly);x.stroke()}}}
  x.strokeStyle=DR;x.lineWidth=22;const by=e=='wide'||e=='yell'?Y-96:Y-64;for(const[q,s]of[[Lx,1],[Rx,-1]]){x.beginPath();if(e=='yell'){x.moveTo(q-50,by-s*8);x.lineTo(q+50,by+s*8)}else{x.moveTo(q-50,by);x.lineTo(q+50,by+(e=='wide'?-4:4))}x.stroke()}
+ x.strokeStyle='rgba(90,48,28,.9)';x.lineWidth=9;x.beginPath();x.moveTo(246,Y+78);x.quadraticCurveTo(236,Y+104,254,Y+108);x.quadraticCurveTo(268,Y+110,272,Y+100);x.stroke();
  const M=256,my=Y+150;
  if(e=='happy'){x.fillStyle='#5d1420';x.beginPath();x.moveTo(M-72,my-14);x.quadraticCurveTo(M,my+84,M+72,my-14);x.closePath();x.fill();x.fillStyle='#fff';x.fillRect(M-56,my-14,112,14)}
  else if(e=='yell'){x.save();x.fillStyle='#5d1420';x.beginPath();x.ellipse(M,my+14,64,58,0,0,7);x.fill();x.clip();x.fillStyle='#e0606c';x.beginPath();x.ellipse(M,my+58,44,26,0,0,7);x.fill();x.fillStyle='#fff';x.fillRect(M-64,my-48,128,20);x.restore()}
@@ -70,7 +71,9 @@ export function street(n,night=false){const g=set(n);g.add(box(900,.2,900,night?
  const Cs=[['#ff8f6b','#b5423a'],['#ffd166','#c9822b'],['#8fd6c5','#2f8f7a'],['#b9a3f0','#6a4fb8']];for(let i=-8;i<9;i++){const c=Cs[(i+40)%4],h=house(6,5.4+((i*7+40)%3)*1.2,c[0],c[1]);h.position.set(i*8,0,13);h.rotation.y=PI;g.add(h);g.add(tree(i*8+4,9.5,.9))}
  if(!night)for(let i=-6;i<7;i++)g.add(cloud(i*14,22+(i*i)%6,60,2));return g}
 export function moonSky(g){const m=new T.Mesh(new T.SphereGeometry(8,32,20),new T.MeshBasicMaterial({color:'#fff2c8',fog:false}));m.position.set(-40,70,120);g.add(m);return m}
-export function light(kind){if(kind=='night'){S.background.set('#140b2e');S.fog.color.set('#3a1f6e');S.fog.near=60;S.fog.far=260;hemi.color.set('#b49cff');hemi.groundColor.set('#3a2450');hemi.intensity=1.5;sun.color.set('#e6dcff');sun.intensity=1.5;sun.position.set(-4,14,-12);sun.target.position.set(0,0,2)}
+export function light(kind){if(typeof kind=='function'){kind({S,hemi,sun});return}
+ if(kind=='intro'){S.background.set('#160c26');S.fog.near=300;S.fog.far=600;hemi.color.set('#c9b6ff');hemi.groundColor.set('#2a1838');hemi.intensity=1.25;sun.color.set('#fff0dc');sun.intensity=2.6;sun.position.set(2.5,6,14);sun.target.position.set(0,3,0);return}
+ if(kind=='night'){S.background.set('#140b2e');S.fog.color.set('#3a1f6e');S.fog.near=60;S.fog.far=260;hemi.color.set('#b49cff');hemi.groundColor.set('#3a2450');hemi.intensity=1.5;sun.color.set('#e6dcff');sun.intensity=1.5;sun.position.set(-4,14,-12);sun.target.position.set(0,0,2)}
  else if(kind=='in'){S.background.set('#22202c');S.fog.near=300;S.fog.far=600;hemi.color.set('#fff8ee');hemi.groundColor.set('#a8907a');hemi.intensity=1.9;sun.color.set('#fff1d6');sun.intensity=2.2;sun.position.set(-4,11,-9);sun.target.position.set(0,0,2)}
  else{S.background.set('#8fd3ff');S.fog.color.set('#bfe6ff');S.fog.near=80;S.fog.far=300;hemi.color.set('#ffffff');hemi.groundColor.set('#a8907a');hemi.intensity=1.8;sun.color.set('#fff1d6');sun.intensity=2.4;sun.position.set(-6,14,-10);sun.target.position.set(0,0,2)}}
 
@@ -88,6 +91,7 @@ export const tx=(s,x,y,z,f,al='center',sk)=>{c2.font=`${z}px Lilita One`;c2.text
 export let ov=[];
 function overlay(t,cta){for(const o of ov){c2.save();
  if(o.k=='tag'){const s=max(.01,back(o.u/.2));c2.translate(540,o.y||330);c2.scale(s,s);c2.rotate(o.r||-.04);rrect(-o.w/2,-95,o.w,190,40,'rgba(22,18,32,.93)',o.c||'#ffd23f',9);tx(o.n,0,48,o.z||130,o.c||'#ffd23f')}
+ if(o.k=='flash'){c2.fillStyle=`rgba(${o.c||'255,248,220'},${o.a})`;c2.fillRect(0,0,Wd,Ht)}
  if(o.k=='cta'){const s=max(.01,back(o.u/.25));c2.translate(540,420);c2.scale(s,s);rrect(-430,-110,860,220,44,'rgba(22,18,32,.92)','#ffd23f',9);tx(cta[0],0,-14,74,'#ffffff');tx(cta[1],0,72,74,'#ffd23f')}
  c2.restore()}}
 export const HIDE=[me,...FX,...PUFF];
@@ -95,6 +99,13 @@ export const HIDE=[me,...FX,...PUFF];
 export function run(SH,o){window.DUR=D.dur;window.starts=SH.map(s=>s[0]);
  window.shot=(t,q=.93)=>{T0=t;for(const k in ST)ST[k].visible=false;HIDE.forEach(h=>{h.visible=false;h.scale.setScalar(1)});ov.length=0;
   let i=SH.length-1;while(i>0&&SH[i][0]>t+1e-6)i--;SH[i][1](t,t-SH[i][0]);light(o.lightOf());
-  if(t>D.dur-.35-(o.ctaLen||1.2))ov.push({k:'cta',u:t-(D.dur-.35-(o.ctaLen||1.2))});
+  if(o.cta&&t>D.dur-.35-(o.ctaLen||1.2))ov.push({k:'cta',u:t-(D.dur-.35-(o.ctaLen||1.2))});
+  if(o.blackAt!==undefined&&t>=o.blackAt){c2.fillStyle='#000';c2.fillRect(0,0,Wd,Ht);return cv.toDataURL('image/jpeg',q)}
   R.render(S,cam);const z=zoomAt(t);c2.save();c2.translate(540,960);c2.scale(z,z);c2.translate(-540,-960);c2.drawImage(R.domElement,0,0);c2.restore();overlay(t,o.cta);caption(t);return cv.toDataURL('image/jpeg',q)};
  window.ready=1}
+
+// ---- SIGNATURE INTRO (owner, Jan 2 2027): identical in every episode. Extreme close-up, slow zoom into his eyes,
+// he stares into the camera while he says "YOU'RE GEEKED AS FUCK." (always line 0). Use as shot 0: [0,(t,u)=>intro(t,u)]
+const IB=set('introBg');{const gl=document.createElement('canvas');gl.width=gl.height=256;const g=gl.getContext('2d');const rg=g.createRadialGradient(128,128,10,128,128,128);rg.addColorStop(0,'rgba(255,120,200,.55)');rg.addColorStop(.5,'rgba(140,70,255,.25)');rg.addColorStop(1,'rgba(20,10,40,0)');g.fillStyle=rg;g.fillRect(0,0,256,256);const t=new T.CanvasTexture(gl);t.colorSpace=T.SRGBColorSpace;
+ IB.add(box(40,40,.2,'#1d1030',0,10,-6,0));const glow=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false}));glow.position.set(0,3.1,-5.8);IB.add(glow)}
+export function intro(t,u){on('introBg');const d=e0(0)+.35,k=ease(cl(u/d));guy(0,0,0,0,talking(t,0)?'talk':'daze',{nb:u<d*.85,hz:.03*sin(t*1.3)});C(0,3.04,lerp(2.5,1.0,k),0,3.04,.5,lerp(34,22,k))}

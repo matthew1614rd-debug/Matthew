@@ -32,6 +32,18 @@ def click(at,g=.5): add(at,bp(no(.02),2000,7000)*np.exp(-tt(.02)*200),g)
 def puff(at,g=.45): t=tt(.6); add(at,lp(no(.6),900)*np.exp(-t*5)*3,g)
 def wah(at,ms,g=.16):
     for j,m in enumerate(ms): t=tt(.42); s=np.sign(np.sin(2*np.pi*f(m)*(1-.03*t)*t)); add(at+j*.38,lp(s,1200)*np.minimum(1,t*30)*np.exp(-t*3),g)
+def choir(at,d=2.6,g=.16,ms=(60,64,67,72,76)):
+    # short original "aaah" sting (synth voices, not music from anywhere): a major chord with vibrato and a vowel filter
+    t=tt(d); env=np.minimum(1,t/.35)*np.minimum(1,(d-t)/.9); x=np.zeros(len(t))
+    for j,m in enumerate(ms):
+        ph=2*np.pi*f(m)*t+.6*np.sin(2*np.pi*5.2*t+j)/5.2
+        for h,a in ((1,1),(2,.5),(3,.3),(4,.15)): x+=a*np.sin(h*ph)
+    x=bp(x,500,3200)+.35*bp(x,700,1100); add(at,x/np.abs(x).max()*env,g)
+def scratch(at,g=.35):
+    # record-scratch for a hard cut
+    t=tt(.32); sweep=np.sin(2*np.pi*(900*t-1600*t*t)); add(at,bp(no(.32),600,3500)*np.abs(sweep)*np.exp(-t*6),g)
+def magic(at,d=1.2,g=.22):
+    t=tt(d); add(at,bp(no(d),300,6000)*np.sin(np.pi*t/d)**2,g*.7); sparkle(at+.2,16,.06)
 # same word timing as the captions in base.js: a thump on each zoom word (BRO, NAH, WHAT, F*CK, WHY)
 EMPH=re.compile(r"^(BRO|NAH|WHAT|FUCK|WHY|YEAH)\b")
 def emphasis_thumps(g=.45):

@@ -27,7 +27,7 @@ def record(L,narr_speed=1.12,stretch=1.0):
     """L: list of (scene, voice, speed or None, text, gap_after[, 'words'])."""
     out=[np.zeros(int(.06*sr))]; t=.06; J=[]
     for i,e in enumerate(L):
-        sc,v,s,tx,g=e[:5]; words=len(e)>5 and e[5]=='words'; narr=v=='NARR'
+        sc,v,s,tx,g=e[:5]; ex=e[5] if len(e)>5 and isinstance(e[5],dict) else {}; words=len(e)>5 and e[5]=='words'; narr=v=='NARR'  # ex: say=spoken text if the caption differs, echo=1, low=pitch-down factor
         caps=sum(c.isupper() for c in tx)>.6*sum(c.isalpha() for c in tx)
         short=len(tx.split())<=4
         vv=NV if narr else v
@@ -35,7 +35,12 @@ def record(L,narr_speed=1.12,stretch=1.0):
         sp=s or (narr_speed*(1.08 if caps else .94 if short else 1.0)*(1+rng.uniform(-.04,.04)) if narr else 1.0)
         def say(x):
             b,_=k.create(spoken(x),voice=vv,speed=sp,lang='en-us'); idx=np.where(np.abs(b)>.012)[0]; b=b[max(0,idx[0]-300):idx[-1]+1000]; return b*np.minimum(1,np.arange(len(b))/150)*np.minimum(1,np.arange(len(b))[::-1]/400)  # fades so word pieces never click
-        a=np.concatenate(sum([[say(w),np.zeros(int(.35*sr))] for w in tx.split()],[])[:-1]) if words else say(tx)
+        a=np.concatenate(sum([[say(w),np.zeros(int(.35*sr))] for w in tx.split()],[])[:-1]) if words else say(ex.get('say',tx))
+        if ex.get('low'): a=resample(a,int(len(a)*ex['low']))
+        if ex.get('echo'):
+            a=np.concatenate([a,np.zeros(int(.6*sr))]); y=a.copy()
+            for dl,gn in ((.19,.42),(.38,.22),(.57,.1)): q=int(dl*sr); y[q:]+=a[:-q]*gn
+            a=y
         if narr:
             p=(.955 if caps else 1.02 if short else 1.0)*(1+rng.uniform(-.015,.015))   # <1 = a bit higher and quicker, >1 = lower and lazier
             a=resample(a,int(len(a)*p*stretch)); a=rasp(a)
