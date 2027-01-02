@@ -49,7 +49,7 @@ Started January 1, 2027. Separate from studio/ and animals/: its own episodes, t
 
 ## Making an episode
 Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filming runs on GitHub ("Film geeked episodes").
-1. Copy 002-grandma-race (the model) to geeked/episodes/NNN-short-name, with the current geeked/shared/ files. Make one version only, with no music.
+1. Copy 005-midnight-snack (the model) to geeked/episodes/NNN-short-name, with the current geeked/shared/ files. Make one version only, with no music.
 2. Write the lines in voice.py, the shots in main.js and the sound in audio.py. Shots and sounds are keyed to line numbers (s0(i), e0(i), st(i)).
 3. Check syntax: `cp main.js /tmp/c.mjs && node --check /tmp/c.mjs`.
 4. Push to main. The workflow records the voice, films, and adds NNN-short-name.mp4 to media-geeked and geeked-preview (about 6 minutes).
@@ -67,7 +67,7 @@ Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filmi
 - **Quick zooms on words like "BRO", "NAH", "WHAT THE FUCK"** with a thump sound (base.js zoomAt, sfx.py emphasis_thumps).
 - **A new visual gag every 2 to 3 seconds** (one shot per line, split long lines). No long introductions: straight into the situation.
 - The owner may send his own scripts. Use them as written; only change what the rules here require (for example a college or office setting instead of a school, so the character never reads as under 18).
-- Shared code: copy geeked/shared/base.js, voicekit.py and sfx.py into each new episode folder (the film server only serves the episode folder). 002-grandma-race is the model for new episodes.
+- Shared code: copy geeked/shared/base.js, voicekit.py and sfx.py into each new episode folder (the film server only serves the episode folder). 005-midnight-snack is the model for new episodes.
 
 ## Narrator voice spec (owner, Jan 2, 2027; this wins over older voice lines)
 - An original voice: young, male-sounding, casual American accent, slightly raspy and laid-back, naturally fast conversational speech, a little slurred and relaxed.
@@ -75,3 +75,15 @@ Same engine as animals/: studio/world.js, studio/film.py, studio/build.sh. Filmi
 - Not a professional narrator, not a deep trailer voice, not robotic, not an exaggerated cartoon voice. The same voice for the whole video.
 - Use the owner's reference video only as a guide to delivery. Never clone or impersonate that creator's voice.
 - Owner APPROVED this voice on Jan 1, 2027 ("Sounds right"): keep it for every episode. Current build (geeked/shared/voicekit.py + sfx.py, copy both into each episode): 75% am_puck + 25% am_michael, speed 1.12, faster and higher on shouted lines, slower and lower on short deadpan lines, small random pitch and pace changes, a breath every few lines, very light warmth (no noise layer, no saturated mix, faded word pieces: these made a crackle). The voice engine has limits: if the owner wants more realism, the best option is him recording the narration himself.
+
+## Series format v2 (owner, Jan 2, 2027: this wins over every older line above)
+The owner said the grandma episode "doesnt actually feel like hes geeked" and sent "The Midnight Snack Incident" (episode 005) as the new model.
+- Signature intro, IDENTICAL in every episode: line 0 is always ('intro',N,.95,"YOU'RE GEEKED AS FUCK.",.55) and shot 0 is always [0,(t,u)=>{intro(t,u)}] from shared/base.js (extreme close-up on a dark purple backdrop, slow zoom into his eyes, he stares into the camera). Never change, shorten or skip it.
+- He is the one talking: first person, his own lines, not a narrator describing him. Other characters (mom, a voice) speak their own lines.
+- Geeked delivery: low energy, slow, drawn-out, spaced out, comically confused, random bursts of excitement on all-caps lines. record(L, narr_speed=.9); deadpan lines .78 to .85; long pauses (gap .5 to 1.4) where the script has a beat.
+- Story shape: an everyday urge, a big absurd imagination sequence that looks completely different from the real place (same character), then a hard cut back to reality where someone catches him, and a deadpan last line with a slow zoom into his face, then cut to black. About 45 to 60 seconds.
+- Use the owner's script lines exactly as written. Never improvise lines that change the jokes.
+- No CTA box at the end, no extra text tags. Keep the yellow word captions (exact words, censored on screen only).
+- Character: messy brown dreads, heavy half-closed red eyes, thick brows, small nose, spaced-out look, orange hoodie. Never redesign between shots.
+- Mouth moves with his voice (guyT in 005 main.js). It is mouth movement timed to the voice's loudness, not true lip sync.
+- Clean audio: no music, a short original sound sting is fine (choir in sfx.py), no clipping, every word clear.
