@@ -19,10 +19,10 @@ def breath(d=.3):
     n=rng.standard_normal(int(d*sr)); n=sosfilt(butter(2,[500,2500],'band',fs=sr,output='sos'),n); t=np.arange(len(n))/sr
     return n*np.sin(np.pi*t/d)**2*.035
 def rasp(a):
-    # a little grit: soft saturation plus faint breathy noise that follows the voice
-    env=np.convolve(np.abs(a),np.ones(240)/240,'same')
-    hiss=sosfilt(butter(2,[3000,7000],'band',fs=sr,output='sos'),rng.standard_normal(len(a)))*env*.6
-    return .7*a+.3*np.tanh(a*2.2)/np.tanh(2.2)+hiss
+    # very light warmth only (the noise layer made a crackle, so it is gone): gentle saturation, then soften the top end
+    a=a/max(1e-6,np.abs(a).max())
+    y=.88*a+.12*np.tanh(a*1.4)/np.tanh(1.4)
+    return sosfilt(butter(2,9000,'low',fs=sr,output='sos'),y)
 def record(L,narr_speed=1.12,stretch=1.0):
     """L: list of (scene, voice, speed or None, text, gap_after[, 'words'])."""
     out=[np.zeros(int(.06*sr))]; t=.06; J=[]
