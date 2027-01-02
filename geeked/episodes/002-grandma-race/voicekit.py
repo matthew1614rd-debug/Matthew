@@ -34,7 +34,7 @@ def record(L,narr_speed=1.12,stretch=1.0):
         # delivery: bursts of excitement on shouted lines, deadpan on short ones, fast and chatty otherwise
         sp=s or (narr_speed*(1.08 if caps else .94 if short else 1.0)*(1+rng.uniform(-.04,.04)) if narr else 1.0)
         def say(x):
-            b,_=k.create(spoken(x),voice=vv,speed=sp,lang='en-us'); idx=np.where(np.abs(b)>.012)[0]; return b[max(0,idx[0]-300):idx[-1]+1000]
+            b,_=k.create(spoken(x),voice=vv,speed=sp,lang='en-us'); idx=np.where(np.abs(b)>.012)[0]; b=b[max(0,idx[0]-300):idx[-1]+1000]; return b*np.minimum(1,np.arange(len(b))/150)*np.minimum(1,np.arange(len(b))[::-1]/400)  # fades so word pieces never click
         a=np.concatenate(sum([[say(w),np.zeros(int(.35*sr))] for w in tx.split()],[])[:-1]) if words else say(tx)
         if narr:
             p=(.955 if caps else 1.02 if short else 1.0)*(1+rng.uniform(-.015,.015))   # <1 = a bit higher and quicker, >1 = lower and lazier

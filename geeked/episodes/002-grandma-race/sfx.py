@@ -43,4 +43,5 @@ def emphasis_thumps(g=.45):
 def finish():
     v,_=sf.read('voice.wav'); v=resample_poly(v,147,80); V=np.zeros(n); V[:len(v)]=v[:n]
     env=np.convolve(np.abs(V)[::20],np.ones(400)/400,'same'); env=np.minimum(1,np.interp(np.arange(n),np.arange(len(env))*20,env)/.06)
-    m=np.tanh(V*1.0+F*.7*(1-.5*env)); m=m[:int(D*SR)]; m[-2000:]*=np.linspace(1,0,2000); sf.write('mix.wav',np.stack([m,m],1)/np.abs(m).max()*.95,SR)
+    # clean mix: no saturation on the voice (tanh on the whole mix added crackle); only a soft knee above .8
+    m=V*.6+F*.45*(1-.5*env); a=np.abs(m); m=np.where(a>.8,np.sign(m)*(.8+.2*np.tanh((a-.8)/.2)),m); m=m[:int(D*SR)]; m[-2000:]*=np.linspace(1,0,2000); sf.write('mix.wav',np.stack([m,m],1)/np.abs(m).max()*.95,SR)
